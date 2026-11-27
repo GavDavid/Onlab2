@@ -4,3 +4,6 @@
 [submodule "Patrik_Onlab2/Onlab2"]
 	path = Patrik_Onlab2/Onlab2
 	url = https://github.com/PaRIK22/Onlab2
+[submodule "Onlab1"]
+	path = Onlab1
+	url = https://github.com/GavDavid/Onlab1
