@@ -5,18 +5,19 @@ function [loss, gradients, physicsLoss, dataLoss] = ...
 
     %% Prediction and Derivatives
     x = forward(net, xInput);
-    dxdt = (x - [zeros(3, 4), x(:, 1:end-4)]) / (4 * dt);
+    dxdt = (x(:, 2:end) - x(:, 1:end-1)) / dt;
      
     %% Physics loss
-    iPred = x(1, 1:end);
-    omegaPred = x(2, 1:end);
-    loadTorquePred = x(3, 1:end);
+    iPred = 0.5 * (x(1, 2:end) + x(1, 1:end-1));
+    omegaPred = 0.5 * (x(2, 2:end) + x(2, 1:end-1));
+    loadTorquePred = x(3, 2:end);
+    uMid = 0.5 * (U(:, 2:end) + U(:, 1:end-1));
 
     U_scale = max(abs(extractdata(U)));
     M_scale = Kt * max(abs(extractdata(yData(1, :))));
     y_scale = max(abs(extractdata(yData)), [], 2);
 
-    resI = (L * dxdt(1, :) - (U - R * iPred - Ke * omegaPred)) / U_scale;
+    resI = (L * dxdt(1, :) - (uMid - R * iPred - Ke * omegaPred)) / U_scale;
     resOmega = (J * dxdt(2, :) - (Kt * iPred - b * omegaPred - loadTorquePred)) / M_scale;
 
     physicsLoss = mean(resI.^2 + resOmega.^2);

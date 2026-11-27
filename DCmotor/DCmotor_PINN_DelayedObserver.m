@@ -15,18 +15,26 @@ U = odeRef.U';
 
 
 xInput = [
-    U(1:end);         [U(1), U(1:end-1)];      [U(1), U(1), U(1:end-2)];      [U(1), U(1), U(1), U(1:end-3)];      [U(1), U(1), U(1), U(1), U(1:end-4)];
-    iMeas(1:end);     [0, iMeas(1:end-1)];     [0, 0, iMeas(1:end-2)];        [0, 0, 0, iMeas(1:end-3)];           [0, 0, 0, 0, iMeas(1:end-4)];
-    omegaMeas(1:end); [0, omegaMeas(1:end-1)]; [0, 0, omegaMeas(1:end-2)];    [0, 0, 0, omegaMeas(1:end-3)];       [0, 0, 0, 0, omegaMeas(1:end-4)]
+    U(1:end);
+    [U(1)*ones(1,1), U(1:end-1)];   [U(1)*ones(1,2), U(1:end-2)];   [U(1)*ones(1,3), U(1:end-3)];   [U(1)*ones(1,4), U(1:end-4)];
+    [U(1)*ones(1,5), U(1:end-5)];   [U(1)*ones(1,6), U(1:end-6)];   [U(1)*ones(1,7), U(1:end-7)];   [U(1)*ones(1,8), U(1:end-8)];
+    [U(1)*ones(1,9), U(1:end-9)];   [U(1)*ones(1,10), U(1:end-10)]; [U(1)*ones(1,11), U(1:end-11)]; [U(1)*ones(1,12), U(1:end-12)];
+    [zeros(1,1), iMeas(1:end-1)];   [zeros(1,2), iMeas(1:end-2)];   [zeros(1,3), iMeas(1:end-3)];   [zeros(1,4), iMeas(1:end-4)];
+    [zeros(1,5), iMeas(1:end-5)];   [zeros(1,6), iMeas(1:end-6)];   [zeros(1,7), iMeas(1:end-7)];   [zeros(1,8), iMeas(1:end-8)];
+    [zeros(1,9), iMeas(1:end-9)];   [zeros(1,10), iMeas(1:end-10)]; [zeros(1,11), iMeas(1:end-11)]; [zeros(1,12), iMeas(1:end-12)];
+    [zeros(1,1), omegaMeas(1:end-1)];   [zeros(1,2), omegaMeas(1:end-2)];   [zeros(1,3), omegaMeas(1:end-3)];   [zeros(1,4), omegaMeas(1:end-4)];
+    [zeros(1,5), omegaMeas(1:end-5)];   [zeros(1,6), omegaMeas(1:end-6)];   [zeros(1,7), omegaMeas(1:end-7)];   [zeros(1,8), omegaMeas(1:end-8)];
+    [zeros(1,9), omegaMeas(1:end-9)];   [zeros(1,10), omegaMeas(1:end-10)]; [zeros(1,11), omegaMeas(1:end-11)]; [zeros(1,12), omegaMeas(1:end-12)]
 ];
 
-xInput = dlarray(xInput, "CB");
+xScale = max(abs(xInput), [], 2);
+xInput = dlarray(xInput ./ xScale, "CB");
 yData = dlarray([iMeas; omegaMeas], "CB");
-
+uData = dlarray(U, "CB");
 
 % Neural Network
 layers = [
-    featureInputLayer(15)
+    featureInputLayer(37)
     fullyConnectedLayer(16)
     tanhLayer
     fullyConnectedLayer(16)
@@ -39,7 +47,7 @@ net = dlnetwork(layers);
 
 % lambda values
 lambdaPhysics = 1;
-lambdaData = 1;
+lambdaData = 20;
 
 % Adam optimizer parameters
 numAdamIterations = 20000;
@@ -53,10 +61,18 @@ lossHistoryAdam = zeros(numAdamIterations, 1);
 trainingTimer = tic;
 
 for iter = 1:numAdamIterations
+    if iter <= 10000
+        learningRate = 1e-3;
+    elseif iter <= 15000
+        learningRate = 3e-4;
+    else
+        learningRate = 1e-4;
+    end
+
     [loss, gradients, physicsLoss, dataLoss] = dlfeval(...
         @DCmotor_modelLoss_DelayedObserver, net, xInput, yData, dt,...
         odeRef.R, odeRef.L, odeRef.J, odeRef.b,...
-        odeRef.Kt, odeRef.Ke, xInput(1,:),...
+        odeRef.Kt, odeRef.Ke, uData,...
         lambdaPhysics, lambdaData);
     
     [net, averageGrad, averageSqGrad] = adamupdate(net, gradients, averageGrad, averageSqGrad, iter, learningRate);
@@ -133,11 +149,18 @@ iMeasTest = yTest(:, 1)' + noiseLevel * randn(size(yTest(:, 1)'));
 omegaMeasTest = yTest(:, 2)' + noiseLevel * randn(size(yTest(:, 2)'));
 
 xInputTest = [
-    UTest(1:end);         [UTest(1), UTest(1:end-1)];  [UTest(1), UTest(1), UTest(1:end-2)];  [UTest(1), UTest(1), UTest(1), UTest(1:end-3)];  [UTest(1), UTest(1), UTest(1), UTest(1), UTest(1:end-4)];
-    iMeasTest(1:end);     [0, iMeasTest(1:end-1)];     [0, 0, iMeasTest(1:end-2)];            [0, 0, 0, iMeasTest(1:end-3)];                   [0, 0, 0, 0, iMeasTest(1:end-4)];
-    omegaMeasTest(1:end); [0, omegaMeasTest(1:end-1)]; [0, 0, omegaMeasTest(1:end-2)];        [0, 0, 0, omegaMeasTest(1:end-3)];               [0, 0, 0, 0, omegaMeasTest(1:end-4)]
+    UTest(1:end);
+    [UTest(1)*ones(1,1), UTest(1:end-1)];   [UTest(1)*ones(1,2), UTest(1:end-2)];   [UTest(1)*ones(1,3), UTest(1:end-3)];   [UTest(1)*ones(1,4), UTest(1:end-4)];
+    [UTest(1)*ones(1,5), UTest(1:end-5)];   [UTest(1)*ones(1,6), UTest(1:end-6)];   [UTest(1)*ones(1,7), UTest(1:end-7)];   [UTest(1)*ones(1,8), UTest(1:end-8)];
+    [UTest(1)*ones(1,9), UTest(1:end-9)];   [UTest(1)*ones(1,10), UTest(1:end-10)]; [UTest(1)*ones(1,11), UTest(1:end-11)]; [UTest(1)*ones(1,12), UTest(1:end-12)];
+    [zeros(1,1), iMeasTest(1:end-1)];   [zeros(1,2), iMeasTest(1:end-2)];   [zeros(1,3), iMeasTest(1:end-3)];   [zeros(1,4), iMeasTest(1:end-4)];
+    [zeros(1,5), iMeasTest(1:end-5)];   [zeros(1,6), iMeasTest(1:end-6)];   [zeros(1,7), iMeasTest(1:end-7)];   [zeros(1,8), iMeasTest(1:end-8)];
+    [zeros(1,9), iMeasTest(1:end-9)];   [zeros(1,10), iMeasTest(1:end-10)]; [zeros(1,11), iMeasTest(1:end-11)]; [zeros(1,12), iMeasTest(1:end-12)];
+    [zeros(1,1), omegaMeasTest(1:end-1)];   [zeros(1,2), omegaMeasTest(1:end-2)];   [zeros(1,3), omegaMeasTest(1:end-3)];   [zeros(1,4), omegaMeasTest(1:end-4)];
+    [zeros(1,5), omegaMeasTest(1:end-5)];   [zeros(1,6), omegaMeasTest(1:end-6)];   [zeros(1,7), omegaMeasTest(1:end-7)];   [zeros(1,8), omegaMeasTest(1:end-8)];
+    [zeros(1,9), omegaMeasTest(1:end-9)];   [zeros(1,10), omegaMeasTest(1:end-10)]; [zeros(1,11), omegaMeasTest(1:end-11)]; [zeros(1,12), omegaMeasTest(1:end-12)]
 ];
-xInputTest = dlarray(xInputTest, "CB");
+xInputTest = dlarray(xInputTest ./ xScale, "CB");
 
 yPINNTest = extractdata(predict(net, xInputTest))';
 
