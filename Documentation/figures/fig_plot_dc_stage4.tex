@@ -1,0 +1,55 @@
+% pgfplots: DC Motor Stage 4 (Unknown dynamic load torque, full 1000 pts)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 3,
+        vertical sep=0.52cm,
+        x descriptions at=edge bottom,
+    },
+    width=14.4cm,
+    height=3.45cm,
+    xmin=0, xmax=10,
+    xtick={0,2,4,6,8,10},
+    grid=major,
+]
+    % Armature current i(t)
+    \nextgroupplot[
+        ylabel={$i(t)$ [A]},
+        ymin=-0.15, ymax=3.35,
+        ytick={0,1,2,3},
+        legend columns=2,
+        legend style={at={(0.5,1.10)}, anchor=south, font=\scriptsize, column sep=12pt},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=iRef] {plot_data/dc_stage4.dat};
+    \addlegendentry{\texttt{ode45} ground truth}
+    \addplot[cPINN, very thick, densely dashed] table[x=t, y=iPINN] {plot_data/dc_stage4.dat};
+    \addlegendentry{Stage 4 PINN ($1\text{-}16\text{-}16\text{-}16\text{-}4$)}
+    \node[anchor=south east, font=\scriptsize, draw=gray!30, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.5pt, inner sep=2pt]
+        at (rel axis cs:0.985,0.08) {$\mathrm{RMSE}_i = 3.96\cdot 10^{-3}\,[\mathrm{A}]$};
+
+    % Angular velocity omega(t)
+    \nextgroupplot[
+        ylabel={$\omega(t)$ [rad/s]},
+        ymin=-0.1, ymax=1.75,
+        ytick={0,0.5,1.0,1.5},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=wRef] {plot_data/dc_stage4.dat};
+    \addplot[cPINN, very thick, densely dashed] table[x=t, y=wPINN] {plot_data/dc_stage4.dat};
+    \node[anchor=south east, font=\scriptsize, draw=gray!30, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.5pt, inner sep=2pt]
+        at (rel axis cs:0.985,0.08) {$\mathrm{RMSE}_\omega = 0.0939\,[\mathrm{rad/s}]$};
+
+    % Dynamic load torque M_L(t)
+    \nextgroupplot[
+        xlabel={Time $t$ [s]},
+        ylabel={$M_L(t)$ [Nm]},
+        ymin=-0.025, ymax=0.165,
+        ytick={0,0.05,0.10,0.15},
+        scaled y ticks=false,
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=loadRef] {plot_data/dc_stage4.dat};
+    \addplot[cPINN, very thick, densely dashed] table[x=t, y=loadPINN] {plot_data/dc_stage4.dat};
+    \node[anchor=north east, font=\scriptsize, draw=gray!30, fill=white, fill opacity=0.94, text opacity=1, rounded corners=1.5pt, inner sep=2pt]
+        at (rel axis cs:0.985,0.94) {$\mathrm{RMSE}_{M_L} = 0.0344\,[\mathrm{Nm}]$};
+\end{groupplot}
+\end{tikzpicture}

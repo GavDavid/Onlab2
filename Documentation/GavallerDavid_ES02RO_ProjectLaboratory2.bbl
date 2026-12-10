@@ -1,0 +1,496 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{SINDy2016}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=572af75cb67759c9684ffbb4d11cddf8}{%
+           family={Brunton},
+           familyi={B\bibinitperiod},
+           given={Steven\bibnamedelima L.},
+           giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=6a40787d40e2987796669ac5bec77021}{%
+           family={Proctor},
+           familyi={P\bibinitperiod},
+           given={Joshua\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=39878c41ca2338687a0064bcc2ba2922}{%
+           family={Kutz},
+           familyi={K\bibinitperiod},
+           given={J.\bibnamedelimi Nathan},
+           giveni={J\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{fullhash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{fullhashraw}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{bibnamehash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{authorbibnamehash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{authornamehash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{authorfullhash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{authorfullhashraw}{ac3fbd0caea38dae790ba92384778f55}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the National Academy of Sciences}
+      \field{number}{15}
+      \field{title}{Discovering governing equations from data by sparse identification of nonlinear dynamical systems}
+      \field{volume}{113}
+      \field{year}{2016}
+      \field{pages}{3932\bibrangedash 3937}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1073/pnas.1517384113
+      \endverb
+    \endentry
+    \entry{Raissi2017a}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=95a17c39168b9e6b8812f207b4e036c1}{%
+           family={Raissi},
+           familyi={R\bibinitperiod},
+           given={Maziar},
+           giveni={M\bibinitperiod}}}%
+        {{hash=197d71332633e07aa578718628fdc405}{%
+           family={Perdikaris},
+           familyi={P\bibinitperiod},
+           given={Paris},
+           giveni={P\bibinitperiod}}}%
+        {{hash=bfaf154b1f300f885a75adce4c6b773e}{%
+           family={Karniadakis},
+           familyi={K\bibinitperiod},
+           given={George\bibnamedelima Em},
+           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{767366a7d0fdde767496da8385111e76}
+      \strng{fullhash}{767366a7d0fdde767496da8385111e76}
+      \strng{fullhashraw}{767366a7d0fdde767496da8385111e76}
+      \strng{bibnamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authorbibnamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authornamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authorfullhash}{767366a7d0fdde767496da8385111e76}
+      \strng{authorfullhashraw}{767366a7d0fdde767496da8385111e76}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{Physics Informed Deep Learning (Part~{I}): Data-driven Solutions of Nonlinear Partial Differential Equations}
+      \field{year}{2017}
+      \verb{eprint}
+      \verb 1711.10561
+      \endverb
+    \endentry
+    \entry{Raissi2017b}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=95a17c39168b9e6b8812f207b4e036c1}{%
+           family={Raissi},
+           familyi={R\bibinitperiod},
+           given={Maziar},
+           giveni={M\bibinitperiod}}}%
+        {{hash=197d71332633e07aa578718628fdc405}{%
+           family={Perdikaris},
+           familyi={P\bibinitperiod},
+           given={Paris},
+           giveni={P\bibinitperiod}}}%
+        {{hash=bfaf154b1f300f885a75adce4c6b773e}{%
+           family={Karniadakis},
+           familyi={K\bibinitperiod},
+           given={George\bibnamedelima Em},
+           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{767366a7d0fdde767496da8385111e76}
+      \strng{fullhash}{767366a7d0fdde767496da8385111e76}
+      \strng{fullhashraw}{767366a7d0fdde767496da8385111e76}
+      \strng{bibnamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authorbibnamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authornamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authorfullhash}{767366a7d0fdde767496da8385111e76}
+      \strng{authorfullhashraw}{767366a7d0fdde767496da8385111e76}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{Physics Informed Deep Learning (Part~{II}): Data-driven Discovery of Nonlinear Partial Differential Equations}
+      \field{year}{2017}
+      \verb{eprint}
+      \verb 1711.10566
+      \endverb
+    \endentry
+    \entry{Baydin2018}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=421fa98b5a21169345f69d2b8000fecc}{%
+           family={Baydin},
+           familyi={B\bibinitperiod},
+           given={At{ı}l{ı}m\bibnamedelima Güneş},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=6724042a399c2e67a6f3a2ec5612519e}{%
+           family={Pearlmutter},
+           familyi={P\bibinitperiod},
+           given={Barak\bibnamedelima A.},
+           giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=63357a985ed2fb7d96cad546a373fe11}{%
+           family={Radul},
+           familyi={R\bibinitperiod},
+           given={Alexey\bibnamedelima Andreyevich},
+           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=485565bc90eeede382cade10f06f69ec}{%
+           family={Siskind},
+           familyi={S\bibinitperiod},
+           given={Jeffrey\bibnamedelima Mark},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{bfbdc06e4e25607841b80edbc413a6e9}
+      \strng{fullhash}{3d3b8d9e8f5e7399612be926ae9e83b3}
+      \strng{fullhashraw}{3d3b8d9e8f5e7399612be926ae9e83b3}
+      \strng{bibnamehash}{bfbdc06e4e25607841b80edbc413a6e9}
+      \strng{authorbibnamehash}{bfbdc06e4e25607841b80edbc413a6e9}
+      \strng{authornamehash}{bfbdc06e4e25607841b80edbc413a6e9}
+      \strng{authorfullhash}{3d3b8d9e8f5e7399612be926ae9e83b3}
+      \strng{authorfullhashraw}{3d3b8d9e8f5e7399612be926ae9e83b3}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{number}{153}
+      \field{title}{Automatic differentiation in machine learning: a survey}
+      \field{volume}{18}
+      \field{year}{2018}
+      \field{pages}{1\bibrangedash 43}
+      \range{pages}{43}
+      \verb{urlraw}
+      \verb https://jmlr.org/papers/v18/17-468.html
+      \endverb
+      \verb{url}
+      \verb https://jmlr.org/papers/v18/17-468.html
+      \endverb
+    \endentry
+    \entry{MathWorksODE45}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
+           family={{MathWorks}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {MATLAB Documentation}%
+      }
+      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Solve nonstiff differential equations --- medium order method (\texttt{ode45})}
+      \verb{urlraw}
+      \verb https://www.mathworks.com/help/matlab/ref/ode45.html
+      \endverb
+      \verb{url}
+      \verb https://www.mathworks.com/help/matlab/ref/ode45.html
+      \endverb
+    \endentry
+    \entry{Wang2020}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=15db674b3efc6848f40514aa0034717a}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Sifan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=00a1efab84cff4f68ff48983d8397f76}{%
+           family={Teng},
+           familyi={T\bibinitperiod},
+           given={Yujun},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=197d71332633e07aa578718628fdc405}{%
+           family={Perdikaris},
+           familyi={P\bibinitperiod},
+           given={Paris},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{fullhash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{fullhashraw}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{bibnamehash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{authorbibnamehash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{authornamehash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{authorfullhash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{authorfullhashraw}{cd1083c1f65115a089ff8588b82928cf}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{Understanding and mitigating gradient pathologies in physics-informed neural networks}
+      \field{year}{2020}
+      \verb{eprint}
+      \verb 2001.04536
+      \endverb
+    \endentry
+    \entry{Kingma2015}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=b6fbd171848aad4edf3925543f1f1522}{%
+           family={Kingma},
+           familyi={K\bibinitperiod},
+           given={Diederik\bibnamedelima P.},
+           giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=8aa66e8231cc2fdbe67aa4f18ca970c6}{%
+           family={Ba},
+           familyi={B\bibinitperiod},
+           given={Jimmy},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{fullhash}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{fullhashraw}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{bibnamehash}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{authorbibnamehash}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{authornamehash}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{authorfullhash}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{authorfullhashraw}{a09df9f123146b8e2c7f1134c9496932}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 3rd International Conference on Learning Representations (ICLR)}
+      \field{eprinttype}{arXiv}
+      \field{title}{Adam: A method for stochastic optimization}
+      \field{year}{2015}
+      \verb{eprint}
+      \verb 1412.6980
+      \endverb
+    \endentry
+    \entry{MathWorksLBFGS}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
+           family={{MathWorks}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Deep Learning Toolbox Documentation}%
+      }
+      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Update parameters using {L-BFGS} (\texttt{lbfgsupdate})}
+      \verb{urlraw}
+      \verb https://www.mathworks.com/help/nnet/ref/lbfgsupdate.html
+      \endverb
+      \verb{url}
+      \verb https://www.mathworks.com/help/nnet/ref/lbfgsupdate.html
+      \endverb
+    \endentry
+    \entry{Antonelo2021}{misc}{}{}
+      \name{author}{6}{}{%
+        {{hash=e51410ca6e56a389176b1c8bac9a42ef}{%
+           family={Antonelo},
+           familyi={A\bibinitperiod},
+           given={Eric\bibnamedelima Aislan},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=9bc447905585efad90b6ecb6c3f122c5}{%
+           family={Camponogara},
+           familyi={C\bibinitperiod},
+           given={Eduardo},
+           giveni={E\bibinitperiod}}}%
+        {{hash=050ed87c9f637d82272ae015cae9646e}{%
+           family={Seman},
+           familyi={S\bibinitperiod},
+           given={Laio\bibnamedelima Oriel},
+           giveni={L\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+        {{hash=c07fa03ad0e5a27305199cacaaa8e426}{%
+           family={Jordanou},
+           familyi={J\bibinitperiod},
+           given={Jean\bibnamedelima Panaioti},
+           giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=5309846ad24f160f4e75fc392280b82f}{%
+           family={Souza},
+           familyi={S\bibinitperiod},
+           given={Eduardo\bibnamedelima Rehbein},
+           giveni={E\bibinitperiod\bibinitdelim R\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+        {{hash=7f0ef53b7c6e1ab00ce6ade215a93a5e}{%
+           family={Hübner},
+           familyi={H\bibinitperiod},
+           given={Jomi\bibnamedelima Fred},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{f10e9b67390d5e6e539c59eae0ad8012}
+      \strng{fullhash}{095a1f98be0ebb228a766e123b987e06}
+      \strng{fullhashraw}{095a1f98be0ebb228a766e123b987e06}
+      \strng{bibnamehash}{f10e9b67390d5e6e539c59eae0ad8012}
+      \strng{authorbibnamehash}{f10e9b67390d5e6e539c59eae0ad8012}
+      \strng{authornamehash}{f10e9b67390d5e6e539c59eae0ad8012}
+      \strng{authorfullhash}{095a1f98be0ebb228a766e123b987e06}
+      \strng{authorfullhashraw}{095a1f98be0ebb228a766e123b987e06}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{Physics-informed neural nets for control of dynamical systems}
+      \field{year}{2021}
+      \verb{eprint}
+      \verb 2104.02556
+      \endverb
+    \endentry
+    \entry{Hagan2014}{book}{}{}
+      \name{author}{4}{}{%
+        {{hash=dbe32330c34a578be86ababa65a0d6a5}{%
+           family={Hagan},
+           familyi={H\bibinitperiod},
+           given={Martin\bibnamedelima T.},
+           giveni={M\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=fde749eb2f24dbd141ce2e7f936b643f}{%
+           family={Demuth},
+           familyi={D\bibinitperiod},
+           given={Howard\bibnamedelima B.},
+           giveni={H\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=64e5a4a77b39e242f129b9f3665b140a}{%
+           family={Beale},
+           familyi={B\bibinitperiod},
+           given={Mark\bibnamedelima Hudson},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=9b99cfcad65d505409c284b25f61a12e}{%
+           family={De\bibnamedelima Jesús},
+           familyi={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           given={Orlando},
+           giveni={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
+      \strng{fullhash}{b0540692e9f8bd0fec2fb9a35645a5b6}
+      \strng{fullhashraw}{b0540692e9f8bd0fec2fb9a35645a5b6}
+      \strng{bibnamehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
+      \strng{authorbibnamehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
+      \strng{authornamehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
+      \strng{authorfullhash}{b0540692e9f8bd0fec2fb9a35645a5b6}
+      \strng{authorfullhashraw}{b0540692e9f8bd0fec2fb9a35645a5b6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Neural Network Design}
+      \field{year}{2014}
+      \verb{urlraw}
+      \verb https://people.vts.su.ac.rs/~pmiki/AI/NNDesign.pdf
+      \endverb
+      \verb{url}
+      \verb https://people.vts.su.ac.rs/~pmiki/AI/NNDesign.pdf
+      \endverb
+    \endentry
+    \entry{Sami2021}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=2d9389b0f530976df02bd8f9930ad529}{%
+           family={Sami},
+           familyi={S\bibinitperiod},
+           given={Saif\bibnamedelima Sabah},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=e788e735b7549f2c64a9e5b1e8882d9c}{%
+           family={Obaid},
+           familyi={O\bibinitperiod},
+           given={Zeyad\bibnamedelima Assi},
+           giveni={Z\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=68f7ec6c73b13364600bbec302851583}{%
+           family={Muhssin},
+           familyi={M\bibinitperiod},
+           given={Mazin\bibnamedelima T.},
+           giveni={M\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=39790cb2b54fbdf2345a95ffc40e36d4}{%
+           family={Hussain},
+           familyi={H\bibinitperiod},
+           given={Ali\bibnamedelima Nasser},
+           giveni={A\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{689026bdd64e69f53c31f9b63e9f2721}
+      \strng{fullhash}{068c86a446457e025bdf3d005e30b71b}
+      \strng{fullhashraw}{068c86a446457e025bdf3d005e30b71b}
+      \strng{bibnamehash}{689026bdd64e69f53c31f9b63e9f2721}
+      \strng{authorbibnamehash}{689026bdd64e69f53c31f9b63e9f2721}
+      \strng{authornamehash}{689026bdd64e69f53c31f9b63e9f2721}
+      \strng{authorfullhash}{068c86a446457e025bdf3d005e30b71b}
+      \strng{authorfullhashraw}{068c86a446457e025bdf3d005e30b71b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Power Electronics and Drive Systems}
+      \field{number}{2}
+      \field{title}{Detailed modelling and simulation of different {DC} motor types for research and educational purposes}
+      \field{volume}{12}
+      \field{year}{2021}
+      \field{pages}{703\bibrangedash 714}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.11591/ijpeds.v12.i2.pp703-714
+      \endverb
+    \endentry
+    \entry{MathWorksFriction}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
+           family={{MathWorks}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Simscape Documentation}%
+      }
+      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Rotational Friction}
+      \verb{urlraw}
+      \verb https://www.mathworks.com/help/simscape/ref/rotationalfriction.html
+      \endverb
+      \verb{url}
+      \verb https://www.mathworks.com/help/simscape/ref/rotationalfriction.html
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

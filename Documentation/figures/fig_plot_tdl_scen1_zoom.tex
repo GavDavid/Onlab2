@@ -1,0 +1,36 @@
+% pgfplots: Zoomed load step at t = 4.5 s for Scenario 1 (Nominal, full resolution)
+\begin{tikzpicture}
+\begin{axis}[
+    width=14.4cm,
+    height=4.75cm,
+    xmin=4.1, xmax=5.0,
+    xtick={4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+    ymin=-0.02, ymax=0.225,
+    ytick={0.00,0.05,0.10,0.15,0.20},
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    xlabel={Time $t$ [s]},
+    ylabel={$M_L(t)$ [Nm]},
+    grid=major,
+    legend columns=5,
+    legend style={at={(0.5,1.04)}, anchor=south, font=\scriptsize, column sep=6pt},
+    legend image post style={line width=1.1pt},
+]
+    \fill[cGold!12] (axis cs:4.4,-0.02) rectangle (axis cs:4.6,0.225);
+    \draw[cGold!75!black, densely dotted, line width=0.6pt] (axis cs:4.4,-0.02) -- (axis cs:4.4,0.225);
+    \draw[cGold!75!black, densely dotted, line width=0.6pt] (axis cs:4.6,-0.02) -- (axis cs:4.6,0.225);
+    \node[anchor=north, font=\tiny\bfseries, text=cGold!55!black, align=center]
+        at (axis cs:4.5,0.214) {Step window\\[-0.5pt]($\pm 0.10\,[\mathrm{s}]$)};
+    \addplot[cRaw!85, semithick] table[x=t, y=loadRaw] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{Raw \texttt{loadEq}}
+    \addplot[cIIR, line width=1.15pt] table[x=t, y=loadIIR] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{IIR}
+    \addplot[cPINN, line width=1.25pt] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{PINN}
+    \addplot[cNN!90, line width=0.95pt, densely dashdotted] table[x=t, y=loadNN] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{Standard NN}
+    \addplot[cRef, line width=1.15pt, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{True $M_L(t)$}
+\end{axis}
+\end{tikzpicture}

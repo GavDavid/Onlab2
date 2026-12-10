@@ -1,0 +1,75 @@
+% pgfplots: Spring-Mass-Damper inverse PINN under low noise (inv1_low_noise_lp5, full 50k history)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 3,
+        vertical sep=0.94cm,
+    },
+    width=14.4cm,
+    height=2.22cm,
+    scaled y ticks=false,
+    grid=major,
+    title style={yshift=0.46cm},
+]
+    % (a) Displacement fit (legend cleanly outside above plot so damped tail is unobstructed)
+    \nextgroupplot[
+        title={(a) Displacement Fit ($\sigma = 0.002\,[\mathrm{m}]$, $\lambda_{\mathrm{phys}} = 5$)},
+        xlabel={Time $t$ [s]},
+        ylabel={$x(t)$ [m]},
+        xmin=0, xmax=30,
+        xtick={0,5,10,15,20,25,30},
+        ymin=-0.095, ymax=0.115,
+        ytick={-0.10,0.00,0.10},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend columns=3,
+        legend style={at={(0.5,1.04)}, anchor=south, font=\scriptsize, column sep=10pt, inner sep=1.2pt},
+    ]
+    \addplot[only marks, mark=*, mark size=1.35pt, draw=cRef!60, fill=cRaw!65] table[x=tData, y=xData] {plot_data/sm_inv1_meas.dat};
+    \addlegendentry{Noisy meas. ($N_d=50$)}
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=xRef] {plot_data/sm_inv1_pred.dat};
+    \addlegendentry{\texttt{ode45} ref.}
+    \addplot[cPINN, thick] table[x=t, y=xPINN] {plot_data/sm_inv1_pred.dat};
+    \addlegendentry{Inverse PINN}
+
+    % (b) Convergence of c (shares x-axis with (c); legend outside above plot)
+    \nextgroupplot[
+        yshift=-1.44cm,
+        title={(b) Damping Coefficient $\hat{c}$ Convergence},
+        ylabel={$\hat{c}$ [Ns/m]},
+        xmin=0, xmax=50000,
+        xtick={0,10000,20000,30000,40000,50000},
+        scaled x ticks=false,
+        xticklabels={},
+        ymin=0.05, ymax=0.72,
+        ytick={0.10,0.40,0.70},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend columns=2,
+        legend style={at={(0.5,1.04)}, anchor=south, font=\scriptsize, column sep=10pt, inner sep=1.2pt},
+    ]
+    \addplot[cPINN, thick] table[x=iter, y=cEst] {plot_data/sm_inv1_param_hist.dat};
+    \addlegendentry{Estimated $\hat{c}$}
+    \addplot[cRef, thick, dashed] coordinates {(0,0.25) (50000,0.25)};
+    \addlegendentry{True $c = 0.25\,[\mathrm{Ns/m}]$}
+
+    % (c) Convergence of k (legend outside above plot)
+    \nextgroupplot[
+        yshift=-0.62cm,
+        title={(c) Spring Stiffness $\hat{k}$ Convergence},
+        xlabel={Adam Iteration},
+        ylabel={$\hat{k}$ [N/m]},
+        xmin=0, xmax=50000,
+        xtick={0,10000,20000,30000,40000,50000},
+        scaled x ticks=false,
+        xticklabels={0,10k,20k,30k,40k,50k},
+        ymin=0.45, ymax=0.98,
+        ytick={0.50,0.70,0.90},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend columns=2,
+        legend style={at={(0.5,1.04)}, anchor=south, font=\scriptsize, column sep=10pt, inner sep=1.2pt},
+    ]
+    \addplot[cIIR, thick] table[x=iter, y=kEst] {plot_data/sm_inv1_param_hist.dat};
+    \addlegendentry{Estimated $\hat{k}$}
+    \addplot[cRef, thick, dashed] coordinates {(0,0.90) (50000,0.90)};
+    \addlegendentry{True $k = 0.90\,[\mathrm{N/m}]$}
+\end{groupplot}
+\end{tikzpicture}

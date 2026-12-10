@@ -1,0 +1,68 @@
+% pgfplots: Delayed Observer lambda_phys sweep (metrics + zoomed step at t = 4.5 s)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 1,
+        horizontal sep=2.2cm,
+    },
+    width=6.5cm,
+    height=3.95cm,
+    scaled y ticks=false,
+    grid=major,
+    title style={font=\footnotesize\bfseries, yshift=0pt},
+]
+    % (a) RMSE vs lambda_phys : lambda_data
+    \nextgroupplot[
+        title={(a) Load Torque RMSE},
+        xlabel={$\lambda_{\mathrm{phys}} : \lambda_{\mathrm{data}}$ ($\lambda_{\mathrm{data}} = 20$)},
+        ylabel={Load Torque RMSE [Nm]},
+        xmin=0.65, xmax=5.35,
+        xtick={1,2,3,4,5},
+        xticklabels={0:20\\(NN), 1:20, 5:20, 15:20, 40:20},
+        xticklabel style={align=center, font=\scriptsize},
+        ymin=0.010, ymax=0.055,
+        ytick={0.010,0.020,0.030,0.040,0.050},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend pos=north east,
+        legend style={font=\tiny, inner sep=1.2pt, row sep=-1pt, cells={anchor=west}},
+    ]
+    \addplot[cPINN, very thick, mark=*, mark size=2.0pt] table[x=idx, y=rmseAll] {plot_data/dc_tdl_lambda_sweep_metrics.dat};
+    \addlegendentry{Overall}
+    \addplot[cIIR, very thick, mark=square*, mark size=1.9pt] table[x=idx, y=rmsePlat] {plot_data/dc_tdl_lambda_sweep_metrics.dat};
+    \addlegendentry{Plateau}
+    \addplot[cNN, very thick, mark=triangle*, mark size=2.2pt] table[x=idx, y=rmseStep] {plot_data/dc_tdl_lambda_sweep_metrics.dat};
+    \addlegendentry{Step}
+    \draw[dashed, cRef!80, thick] (axis cs:0.65,0.014472) -- (axis cs:5.35,0.014472);
+    \node[anchor=north west, font=\tiny, text=cRef, inner sep=1.2pt] at (axis cs:0.72,0.0140) {IIR All};
+    \draw[densely dotted, cRef!80, thick] (axis cs:0.65,0.031839) -- (axis cs:5.35,0.031839);
+    \node[anchor=south west, font=\tiny, text=cRef, inner sep=1.2pt] at (axis cs:0.72,0.0322) {IIR Step};
+
+    % (b) Zoomed load step at t = 4.5 s across all lambda_phys values
+    \nextgroupplot[
+        title={(b) Step Tracking at $t = 4.5\,[\mathrm{s}]$},
+        xlabel={Time $t$ [s]},
+        ylabel={$M_L(t)$ [Nm]},
+        xmin=4.2, xmax=4.9,
+        ymin=-0.01, ymax=0.165,
+        ytick={0,0.04,0.08,0.12,0.16},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend columns=4,
+        legend image post style={xscale=0.55},
+        legend style={at={(0.5,0.0)}, anchor=north, yshift=-1.02cm, font=\tiny, inner sep=1.5pt, row sep=0pt, column sep=4pt, cells={anchor=west}},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=loadRef] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{True}
+    \addplot[cRef!75, thick, dashed] table[x=t, y=loadIIR] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{IIR}
+    \addplot[cNN, semithick] table[x=t, y=lp0] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{$\lambda_p=0$}
+    \addplot[cGold, semithick] table[x=t, y=lp1] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{$\lambda_p=1$}
+    \addplot[cPINN, very thick] table[x=t, y=lp5] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{$\lambda_p=5$}
+    \addplot[cIIR, semithick] table[x=t, y=lp15] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{$\lambda_p=15$}
+    \addplot[cAccent, semithick] table[x=t, y=lp40] {plot_data/dc_tdl_lambda_sweep_ts.dat};
+    \addlegendentry{$\lambda_p=40$}
+\end{groupplot}
+\end{tikzpicture}

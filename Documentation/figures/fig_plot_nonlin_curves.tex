@@ -1,0 +1,45 @@
+% pgfplots: Identified nonlinear friction curve T_fric(omega) for nominal & high-noise denoising
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 1,
+        horizontal sep=1.65cm,
+    },
+    width=6.8cm,
+    height=5.3cm,
+    xmin=0, xmax=2.6,
+    xtick={0,0.5,1.0,1.5,2.0,2.5},
+    ymin=0, ymax=0.54,
+    ytick={0,0.1,0.2,0.3,0.4,0.5},
+    xlabel={Angular Velocity $\omega$ [rad/s]},
+    ylabel={Friction Torque $T_{\mathrm{fric}}(\omega)$ [Nm]},
+    grid=major,
+    title style={font=\footnotesize\bfseries, yshift=0pt},
+]
+    % (a) Nominal (sigma = 0.01)
+    \nextgroupplot[
+        title={(a) Nominal Noise ($\sigma = 0.01$)},
+        legend columns=3,
+        legend style={at={(1.14,1.22)}, anchor=south, font=\scriptsize, column sep=8pt},
+    ]
+    \addplot[cRef, very thick] table[x=omega, y=fricTrue] {plot_data/dc_nonlin1_nominal_fric.dat};
+    \addlegendentry{True $T_{\mathrm{fric}}(\omega)$}
+    \addplot[cNN, very thick, dashed] table[x=omega, y=fricLin] {plot_data/dc_nonlin1_nominal_fric.dat};
+    \addlegendentry{Linear calibration $b_{\mathrm{lin}}\omega$}
+    \addplot[cPINN, very thick] table[x=omega, y=fricPINN] {plot_data/dc_nonlin1_nominal_fric.dat};
+    \addlegendentry{PINN subnetwork \texttt{netFric}}
+    \node[anchor=south east, align=right, font=\scriptsize, fill=white, fill opacity=0.92, text opacity=1, inner sep=2.5pt, draw=gray!30, rounded corners=1.5pt]
+        at (rel axis cs:0.96,0.05) {Linear: $0.0343\,[\mathrm{Nm}]$\\\texttt{netFric}: $\mathbf{0.00934\,[\mathrm{Nm}]}$};
+
+    % (b) High-noise denoising (0.05 / 0.001 -> 0.05)
+    \nextgroupplot[
+        title={(b) Denoising ($\sigma_{\mathrm{in}}=0.05,\,\sigma_{\mathrm{tgt}}=0.001$)},
+        ylabel={},
+    ]
+    \addplot[cRef, very thick] table[x=omega, y=fricTrue] {plot_data/dc_nonlin2_denoising_fric.dat};
+    \addplot[cNN, very thick, dashed] table[x=omega, y=fricLin] {plot_data/dc_nonlin2_denoising_fric.dat};
+    \addplot[cPINN, very thick] table[x=omega, y=fricPINN] {plot_data/dc_nonlin2_denoising_fric.dat};
+    \node[anchor=south east, align=right, font=\scriptsize, fill=white, fill opacity=0.92, text opacity=1, inner sep=2.5pt, draw=gray!30, rounded corners=1.5pt]
+        at (rel axis cs:0.96,0.05) {Linear: $0.0345\,[\mathrm{Nm}]$\\\texttt{netFric}: $\mathbf{0.0164\,[\mathrm{Nm}]}$};
+\end{groupplot}
+\end{tikzpicture}

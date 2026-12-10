@@ -1,0 +1,58 @@
+% TikZ schematic: Minimal Two-Network PINN (netPINN + netFric)
+\begin{tikzpicture}[
+    >=Latex,
+    font=\footnotesize,
+    inb/.style={
+        draw=cRef!55, line width=0.7pt, rounded corners=3.5pt,
+        minimum width=2.45cm, minimum height=1.15cm, align=center,
+        fill=gray!6, inner sep=5pt
+    },
+    obs/.style={
+        draw=cPINN, line width=1.15pt, rounded corners=3.5pt,
+        minimum width=4.05cm, minimum height=1.15cm, align=center,
+        fill=cPINN!10, inner sep=5pt
+    },
+    fric/.style={
+        draw=cGold!90!black, line width=1.05pt, rounded corners=3.5pt,
+        minimum width=4.05cm, minimum height=1.15cm, align=center,
+        fill=cGold!12, inner sep=5pt
+    },
+    loss/.style={
+        draw=cAccent!85!black, line width=0.95pt, rounded corners=3.5pt,
+        minimum width=4.75cm, minimum height=3.15cm, align=center,
+        fill=cAccent!8, inner sep=6pt
+    },
+    flow/.style={->, line width=0.85pt, cRef},
+    gflow/.style={->, line width=0.85pt, cGold!80!black},
+    uflow/.style={->, line width=0.85pt, dashed, cRed}
+]
+    % Minimal 4-block layout (identical width for both networks)
+    \node[inb] (z) {\textbf{Input window}\\[2pt]$\bm{z}[k]$};
+    \node[obs, right=0.90cm of z] (pinn) {\textbf{\texttt{netPINN}}\\[2pt]\texttt{37-16-16-16-3} ($\tanh$)};
+    \node[fric, below=0.85cm of pinn] (fnet) {\textbf{\texttt{netFric}}\\[2pt]\texttt{1-8-8-1} ($\tanh$)};
+
+    % Training Loss centered vertically across both networks so both outputs enter straight horizontally
+    \coordinate (midY) at ($(pinn.center)!0.5!(fnet.center)$);
+    \node[loss, anchor=west] at ([xshift=1.55cm]pinn.east |- midY) (tr) {
+        \textbf{Training Loss}\\[9pt]
+        {\scriptsize \textbf{Physics:} ODE with $\hat{T}_{\mathrm{fric}} + \hat{M}_L$}\\[6pt]
+        {\scriptsize \textbf{Data:} $(i,\omega)$ and $\hat{M}_L \approx 0$ on $t < 3\,[\mathrm{s}]$}
+    };
+
+    % Forward arrows (strictly horizontal or vertical, zero crossings)
+    \draw[flow] (z.east) -- (pinn.west);
+    \draw[flow] (pinn.east) -- node[above=2.5pt, font=\scriptsize] {$\hat{i},\,\hat{\omega},\,\hat{M}_L$} (tr.west |- pinn.east);
+    \draw[gflow] (pinn.south) -- node[right=3pt, font=\scriptsize, text=cGold!75!black] {speed $\hat{\omega}$} (fnet.north);
+    \draw[gflow] (fnet.east) -- node[above=2.5pt, font=\scriptsize, text=cGold!75!black] {$\hat{T}_{\mathrm{fric}}(\hat{\omega})$} (tr.west |- fnet.east);
+
+    % Clean joint Adam update loop underneath (zero crossings, enters south of both nets)
+    \coordinate (fbY) at ([yshift=-0.58cm]fnet.south);
+    \coordinate (leftBus) at ([xshift=-0.46cm]fnet.west);
+    \coordinate (midGap) at ($(pinn.south)!0.5!(fnet.north)$);
+    \draw[line width=0.85pt, dashed, cRed] (tr.south) |- (fbY) -- (leftBus |- fbY) -- (leftBus |- midGap);
+    \draw[uflow] (leftBus |- midGap) -| ([xshift=-1.10cm]pinn.south);
+    \draw[uflow] (fnet.south |- fbY) -- (fnet.south);
+    \fill[cRed] (fnet.south |- fbY) circle (1.3pt);
+    \node[below=2.5pt, font=\scriptsize\bfseries, text=cRed!85!black]
+        at ($(fnet.south |- fbY)!0.50!(tr.south |- fbY)$) {Joint Adam update};
+\end{tikzpicture}

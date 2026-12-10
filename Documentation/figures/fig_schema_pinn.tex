@@ -1,0 +1,40 @@
+% TikZ schematic: Continuous-time PINN training pipeline (MATLAB dlnetwork / dlgradient)
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    scale=0.82, transform shape,
+    node distance=0.85cm and 0.95cm,
+    io/.style={draw=cRef!80, thick, rounded corners=3pt, minimum width=2.2cm, minimum height=1.0cm, align=center, fill=gray!8},
+    net/.style={draw=cPINN, very thick, rounded corners=3pt, minimum width=2.65cm, minimum height=1.15cm, align=center, fill=cPINN!10},
+    ad/.style={draw=cIIR!90!black, thick, rounded corners=3pt, minimum width=2.2cm, minimum height=1.0cm, align=center, fill=cIIR!10},
+    loss/.style={draw=cAccent!85!black, thick, rounded corners=3pt, minimum width=2.7cm, minimum height=0.82cm, align=center, fill=cAccent!9},
+    sum/.style={draw=cNN, very thick, rounded corners=3pt, minimum width=2.55cm, minimum height=1.05cm, align=center, fill=cNN!12},
+    opt/.style={draw=cRed, thick, rounded corners=3pt, minimum width=2.75cm, minimum height=0.92cm, align=center, fill=cRed!9}
+]
+    \node[io] (in) {Time input\\$t$};
+    \node[net, right=0.8cm of in] (nn) {\textbf{MLP Network}\\$\hat{\bm{x}}(t)$\\($\tanh$ layers)};
+    \node[ad, right=0.8cm of nn] (ad) {AutoDiff\\(\texttt{dlgradient})\\$\dot{\hat{\bm{x}}},\,\ddot{\hat{\bm{x}}}$};
+
+    \node[loss, above right=0.45cm and 1.0cm of ad] (lphys) {Physics residual\\$\mathcal{L}_{\mathrm{phys}}$};
+    \node[loss, right=1.0cm of ad] (lic) {Initial condition\\$\mathcal{L}_{\mathrm{IC}}$};
+    \node[loss, below right=0.45cm and 1.0cm of ad] (ldata) {Measurement fit\\$\mathcal{L}_{\mathrm{data}}$};
+
+    \node[sum, right=1.05cm of lic] (ltot) {\textbf{Total Loss}\\$\mathcal{L}$};
+    \node[opt, below=1.25cm of ltot] (opt) {Optimizer\\(Adam / L-BFGS)};
+
+    \draw[->, thick, cRef] (in) -- (nn);
+    \draw[->, thick, cRef] (nn) -- (ad);
+    \draw[->, thick, cRef] (ad.east) -- ++(0.32,0) |- (lphys.west);
+    \draw[->, thick, cRef] (ad.east) -- (lic.west);
+    \draw[->, thick, cRef] (nn.south) |- (ldata.west);
+
+    \draw[->, thick, cRef] (lphys.east) -- ++(0.35,0) |- (ltot.west);
+    \draw[->, thick, cRef] (lic.east) -- (ltot.west);
+    \draw[->, thick, cRef] (ldata.east) -- ++(0.35,0) |- (ltot.west);
+
+    \draw[->, thick, cRef] (ltot) -- (opt);
+    \draw[->, very thick, cRed] (opt.west) -- ++(-4.5,0) -| node[pos=0.25, below=3pt, font=\footnotesize, text=cRed!85!black] {Backpropagate gradients to update network weights} ([xshift=-0.35cm]nn.south);
+
+    % Outer right corridor for learnable physical parameters (zero crossings)
+    \draw[->, thick, dashed, cRed] (opt.east) -- ++(0.45,0) |- node[pos=0.25, right=2pt, font=\scriptsize, text=cRed!85!black, align=left] {update\\ODE params\\(inverse)} ([yshift=0.35cm]lphys.north) -- (lphys.north);
+\end{tikzpicture}

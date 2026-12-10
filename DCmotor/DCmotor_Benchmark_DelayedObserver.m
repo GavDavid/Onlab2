@@ -9,14 +9,32 @@ rng(42);
 odeRef = load("DCmotor_ODE45_reference_DelayedObserver.mat");
 dt = odeRef.t(2) - odeRef.t(1);
 
-noiseLevel = 0.01;
-iMeas = odeRef.y(:, 1)' + noiseLevel * randn(size(odeRef.y(:, 1)'));
-omegaMeas = odeRef.y(:, 2)' + noiseLevel * randn(size(odeRef.y(:, 2)'));
+% Zajszint forgatókönyvek:
+%   1) Nominális:                TrainInput = 0.01,  TrainTarget = 0.01,  Test = 0.01
+%   2) Zajmentes -> zajos:       TrainInput = 0.00,  TrainTarget = 0.00,  Test = 0.01
+%   3) Zajos -> zajosabb:        TrainInput = 0.01,  TrainTarget = 0.01,  Test = 0.05
+%   4) Kis zajú labor -> éles:   TrainInput = 0.001, TrainTarget = 0.001, Test = 0.05
+%   5) Próbapadi denoising:      TrainInput = 0.05,  TrainTarget = 0.001, Test = 0.05
+noiseLevelTrainInput  = 0.05;  % tanító bemenet (TDL) szenzorzaja
+noiseLevelTrainTarget = 0.001; % tanító céladat (és loadEq címke) zaja
+noiseLevelTest        = 0.05;  % éles teszt szenzorzaja
+useLoadInPinnDataLoss = true;  % true: a PINN data loss-ában is szerepel a loadEq
+
+iMeasInput = odeRef.y(:, 1)' + noiseLevelTrainInput * randn(size(odeRef.y(:, 1)'));
+omegaMeasInput = odeRef.y(:, 2)' + noiseLevelTrainInput * randn(size(odeRef.y(:, 2)'));
+
+if noiseLevelTrainTarget == noiseLevelTrainInput
+    iMeasTarget = iMeasInput;
+    omegaMeasTarget = omegaMeasInput;
+else
+    iMeasTarget = odeRef.y(:, 1)' + noiseLevelTrainTarget * randn(size(odeRef.y(:, 1)'));
+    omegaMeasTarget = odeRef.y(:, 2)' + noiseLevelTrainTarget * randn(size(odeRef.y(:, 2)'));
+end
 U = odeRef.U';
 
 % Nyers egyenlet alapú terhelés a tanító adatsoron (a fizika nélküli NN tanításához)
-dOmegaMeas = (omegaMeas - [0, omegaMeas(1:end-1)]) / dt;
-loadEq = (odeRef.Kt * iMeas - odeRef.b * omegaMeas - odeRef.J * dOmegaMeas)';
+dOmegaMeas = (omegaMeasTarget - [0, omegaMeasTarget(1:end-1)]) / dt;
+loadEq = (odeRef.Kt * iMeasTarget - odeRef.b * omegaMeasTarget - odeRef.J * dOmegaMeas)';
 
 % Késleltetett bemenet (k-adik mérés kihagyva, 12 késleltetés)
 xInput = [
@@ -24,22 +42,28 @@ xInput = [
     [U(1)*ones(1,1), U(1:end-1)];   [U(1)*ones(1,2), U(1:end-2)];   [U(1)*ones(1,3), U(1:end-3)];   [U(1)*ones(1,4), U(1:end-4)];
     [U(1)*ones(1,5), U(1:end-5)];   [U(1)*ones(1,6), U(1:end-6)];   [U(1)*ones(1,7), U(1:end-7)];   [U(1)*ones(1,8), U(1:end-8)];
     [U(1)*ones(1,9), U(1:end-9)];   [U(1)*ones(1,10), U(1:end-10)]; [U(1)*ones(1,11), U(1:end-11)]; [U(1)*ones(1,12), U(1:end-12)];
-    [zeros(1,1), iMeas(1:end-1)];   [zeros(1,2), iMeas(1:end-2)];   [zeros(1,3), iMeas(1:end-3)];   [zeros(1,4), iMeas(1:end-4)];
-    [zeros(1,5), iMeas(1:end-5)];   [zeros(1,6), iMeas(1:end-6)];   [zeros(1,7), iMeas(1:end-7)];   [zeros(1,8), iMeas(1:end-8)];
-    [zeros(1,9), iMeas(1:end-9)];   [zeros(1,10), iMeas(1:end-10)]; [zeros(1,11), iMeas(1:end-11)]; [zeros(1,12), iMeas(1:end-12)];
-    [zeros(1,1), omegaMeas(1:end-1)];   [zeros(1,2), omegaMeas(1:end-2)];   [zeros(1,3), omegaMeas(1:end-3)];   [zeros(1,4), omegaMeas(1:end-4)];
-    [zeros(1,5), omegaMeas(1:end-5)];   [zeros(1,6), omegaMeas(1:end-6)];   [zeros(1,7), omegaMeas(1:end-7)];   [zeros(1,8), omegaMeas(1:end-8)];
-    [zeros(1,9), omegaMeas(1:end-9)];   [zeros(1,10), omegaMeas(1:end-10)]; [zeros(1,11), omegaMeas(1:end-11)]; [zeros(1,12), omegaMeas(1:end-12)]
+    [zeros(1,1), iMeasInput(1:end-1)];   [zeros(1,2), iMeasInput(1:end-2)];   [zeros(1,3), iMeasInput(1:end-3)];   [zeros(1,4), iMeasInput(1:end-4)];
+    [zeros(1,5), iMeasInput(1:end-5)];   [zeros(1,6), iMeasInput(1:end-6)];   [zeros(1,7), iMeasInput(1:end-7)];   [zeros(1,8), iMeasInput(1:end-8)];
+    [zeros(1,9), iMeasInput(1:end-9)];   [zeros(1,10), iMeasInput(1:end-10)]; [zeros(1,11), iMeasInput(1:end-11)]; [zeros(1,12), iMeasInput(1:end-12)];
+    [zeros(1,1), omegaMeasInput(1:end-1)];   [zeros(1,2), omegaMeasInput(1:end-2)];   [zeros(1,3), omegaMeasInput(1:end-3)];   [zeros(1,4), omegaMeasInput(1:end-4)];
+    [zeros(1,5), omegaMeasInput(1:end-5)];   [zeros(1,6), omegaMeasInput(1:end-6)];   [zeros(1,7), omegaMeasInput(1:end-7)];   [zeros(1,8), omegaMeasInput(1:end-8)];
+    [zeros(1,9), omegaMeasInput(1:end-9)];   [zeros(1,10), omegaMeasInput(1:end-10)]; [zeros(1,11), omegaMeasInput(1:end-11)]; [zeros(1,12), omegaMeasInput(1:end-12)]
 ];
 
 xScale = max(abs(xInput), [], 2);
 xInput = dlarray(xInput ./ xScale, "CB");
-yData = dlarray([iMeas; omegaMeas], "CB");
+yData = dlarray([iMeasTarget; omegaMeasTarget], "CB");
 uData = dlarray(U, "CB");
 
-% Céladat a fizika nélküli NN-nek (iMeas, omegaMeas ÉS a mérésekből számolt loadEq)
-yDataNN = dlarray([iMeas; omegaMeas; loadEq'], "CB");
+% Céladat a fizika nélküli NN-nek (iMeasTarget, omegaMeasTarget ÉS a mérésekből számolt loadEq)
+yDataNN = dlarray([iMeasTarget; omegaMeasTarget; loadEq'], "CB");
 yScaleNN = max(abs(extractdata(yDataNN)), [], 2);
+
+if useLoadInPinnDataLoss
+    yDataPINN = yDataNN;
+else
+    yDataPINN = yData;
+end
 
 
 %% 2. Közös kezdeti hálózat (azonos kezdősúlyok a fair összehasonlításhoz)
@@ -59,10 +83,14 @@ numAdamIterations = 20000;
 learningRate = 1e-3;
 
 
-%% 3. PINN tanítása (Data Loss + Physics Loss, loadEq NÉLKÜL)
-fprintf("=== 1/2: PINN (DelayedObserver) tanítása ===\n");
+%% 3. PINN tanítása (Data Loss + Physics Loss)
+if useLoadInPinnDataLoss
+    fprintf("=== 1/2: PINN (DelayedObserver, loadEq a data loss-ban) tanítása ===\n");
+else
+    fprintf("=== 1/2: PINN (DelayedObserver, loadEq NÉLKÜL) tanítása ===\n");
+end
 netPINN = netInit;
-lambdaPhysics = 1;
+lambdaPhysics = 5;
 lambdaData = 20;
 avgGradPINN = [];
 avgSqGradPINN = [];
@@ -78,7 +106,7 @@ for iter = 1:numAdamIterations
     end
 
     [loss, gradients, physicsLoss, dataLoss] = dlfeval(...
-        @DCmotor_modelLoss_DelayedObserver, netPINN, xInput, yData, dt,...
+        @DCmotor_modelLoss_DelayedObserver, netPINN, xInput, yDataPINN, dt,...
         odeRef.R, odeRef.L, odeRef.J, odeRef.b,...
         odeRef.Kt, odeRef.Ke, uData,...
         lambdaPhysics, lambdaData);
@@ -127,12 +155,13 @@ eqTest = @(t, y) [(U_test(t) - odeRef.R*y(1) - odeRef.Ke*y(2))/odeRef.L;
                   (odeRef.Kt*y(1) - odeRef.b*y(2) - load_torque_test(t))/odeRef.J;
                   y(2)];
 
-[tTest, yTest] = ode45(eqTest, odeRef.t, [0; 0; 0]);
+tTestGrid = (0:dt:10)';
+[tTest, yTest] = ode45(eqTest, tTestGrid, [0; 0; 0]);
 UTest = U_test(tTest)';
 loadTest = load_torque_test(tTest);
 
-iMeasTest = yTest(:, 1)' + noiseLevel * randn(size(yTest(:, 1)'));
-omegaMeasTest = yTest(:, 2)' + noiseLevel * randn(size(yTest(:, 2)'));
+iMeasTest = yTest(:, 1)' + noiseLevelTest * randn(size(yTest(:, 1)'));
+omegaMeasTest = yTest(:, 2)' + noiseLevelTest * randn(size(yTest(:, 2)'));
 
 xInputTest = [
     UTest(1:end);
@@ -153,7 +182,7 @@ dOmegaMeasTest = (omegaMeasTest - [0, omegaMeasTest(1:end-1)]) / dt;
 loadEqTest = (odeRef.Kt * iMeasTest - odeRef.b * omegaMeasTest - odeRef.J * dOmegaMeasTest)';
 
 % --- Módszer 2: Elsőrendű IIR aluláteresztő szűrő + egyenlet ---
-tauFilter = 0.03; % szűrő időállandó [s]
+tauFilter = 0.09; % szűrő időállandó [s]
 alpha = tauFilter / (tauFilter + dt);
 iSmoothTest = zeros(size(iMeasTest));
 omegaSmoothTest = zeros(size(omegaMeasTest));
@@ -182,15 +211,23 @@ plateauMask = ~stepMask;
 
 calcRMSE = @(est, ref) sqrt(mean((est - ref).^2));
 
+if useLoadInPinnDataLoss
+    pinnLabel = '4. PINN (DelayedObserver + loadEq)';
+else
+    pinnLabel = '4. PINN (DelayedObserver)';
+end
+
 methods = {
     '1. Nyers egyenlet (loadEq)',          loadEqTest;
     '2. Szűrt egyenlet (IIR szűrő)',       loadEqFiltTest;
     '3. Sima NN (fizika nélkül, loadEq)',  loadNNTest;
-    '4. PINN (DelayedObserver)',           loadPINNTest
+    pinnLabel,                             loadPINNTest
 };
 
 fprintf('=================================================================================\n');
-fprintf(' TERHELŐNYOMATÉK BECSLÉS ÖSSZEHASONLÍTÁS (TESZT PROFIL, zajszint = %.3f)\n', noiseLevel);
+fprintf(' TERHELŐNYOMATÉK BECSLÉS ÖSSZEHASONLÍTÁS (TESZT PROFIL)\n');
+fprintf(' Tanítási zaj (bemenet / cél): %.4f / %.4f | Teszt zaj: %.4f\n', ...
+    noiseLevelTrainInput, noiseLevelTrainTarget, noiseLevelTest);
 fprintf('=================================================================================\n');
 fprintf('%-36s | %-12s | %-12s | %-12s\n', 'Módszer', 'Teljes [Nm]', 'Plató [Nm]', 'Lépcső [Nm]');
 fprintf('---------------------------------------------------------------------------------\n');

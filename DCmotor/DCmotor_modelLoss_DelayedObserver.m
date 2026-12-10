@@ -22,8 +22,9 @@ function [loss, gradients, physicsLoss, dataLoss] = ...
 
     physicsLoss = mean(resI.^2 + resOmega.^2);
     
-    %% Data loss
-    dataLoss = mean(((x(1:2, :) - yData) ./ y_scale).^2, "all");
+    %% Data loss (2 csatorna: [i; omega], vagy 3 csatorna: [i; omega; loadEq])
+    nDataChannels = size(yData, 1);
+    dataLoss = mean(((x(1:nDataChannels, :) - yData) ./ y_scale).^2, "all");
 
     %% Total Loss
     loss = lambdaPhysics * physicsLoss + lambdaData * dataLoss;

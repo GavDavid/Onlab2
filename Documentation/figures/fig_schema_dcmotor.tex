@@ -1,0 +1,51 @@
+% TikZ schematic: Permanent-magnet brushed DC motor electromechanical model
+\begin{tikzpicture}[>=Latex, thick, scale=1.0, transform shape, font=\small]
+    % Armature electrical circuit
+    \draw[draw=cRef] (0,0) -- (0,2.5) -- (0.75,2.5);
+    % Voltage source u_a(t) (explicit draw=cRef, fill=white so circle stays white!)
+    \draw[draw=cRef, fill=white, very thick] (0,1.25) circle (0.50cm);
+    \node[text=cRef] at (0,1.25) {$u_a(t)$};
+    \node[left=3pt, text=cRef] at (-0.50,1.68) {$+$};
+    \node[left=3pt, text=cRef] at (-0.50,0.82) {$-$};
+
+    % Current arrow
+    \draw[->, very thick, cPINN] (0.25,2.85) -- (1.15,2.85) node[midway, above=2pt, text=cPINN] {$i(t)$};
+
+    % Armature resistance R
+    \draw[draw=cRef, decorate, decoration={zigzag, segment length=5.5pt, amplitude=3pt}] (0.75,2.5) -- (2.05,2.5) node[midway, above=6pt] {$R$};
+    \draw[draw=cRef] (2.05,2.5) -- (2.55,2.5);
+
+    % Armature inductance L
+    \draw[draw=cRef, decorate, decoration={coil, aspect=0.55, segment length=5pt, amplitude=4.2pt}] (2.55,2.5) -- (3.85,2.5) node[midway, above=7pt] {$L$};
+    \draw[draw=cRef] (3.85,2.5) -- (4.7,2.5) -- (4.7,1.98);
+
+    % Brushes + armature circle
+    \draw[draw=cRef, fill=cRef!70] (4.55,1.92) rectangle (4.85,2.04);
+    \draw[draw=cRef, fill=cRef!70] (4.55,0.46) rectangle (4.85,0.58);
+    \draw[very thick, draw=cPINN, fill=cPINN!10] (4.7,1.25) circle (0.72cm);
+    \node[align=center, font=\footnotesize, text=cRef] at (4.7,1.25) {$e_b =$\\$K_e\omega$};
+    \draw[draw=cRef] (4.7,0.46) -- (4.7,0) -- (0,0);
+
+    % Mechanical shaft
+    \draw[line width=2.4pt, draw=cRef!85] (5.42,1.25) -- (7.25,1.25);
+    % Rotor inertia & friction block
+    \draw[very thick, draw=cRef, fill=gray!18, rounded corners=2pt] (7.25,0.48) rectangle (8.75,2.02);
+    \node[align=center, text=cRef] at (8.0,1.25) {\textbf{Rotor}\\$J,\; b$};
+    \draw[line width=2.4pt, draw=cRef!85] (8.75,1.25) -- (10.1,1.25);
+
+    % Electromagnetic torque M_m
+    \draw[->, very thick, cIIR!90!black] (6.35,1.82) arc (120:240:0.42 and 0.62);
+    \node[above, text=cIIR!90!black] at (6.35,1.92) {$M_m = K_t i$};
+
+    % Angular speed / position
+    \draw[->, very thick, cPINN] (9.35,0.68) arc (-60:60:0.42 and 0.62);
+    \node[above, text=cPINN] at (9.35,1.92) {$\omega(t),\,\theta(t)$};
+
+    % Opposing external load torque M_L
+    \draw[->, very thick, cNN] (10.15,1.82) arc (60:-60:0.35 and 0.58);
+    \node[right=4pt, text=cNN] at (10.32,1.25) {$M_L(t)$};
+
+    % Subsystem labels cleanly separated (two-line layout, zero collision)
+    \node[below=6pt, font=\footnotesize\itshape, text=cRef!75, align=center] at (2.35,0) {Electrical subsystem\\($\tau_e = L/R = 0.25\,[\mathrm{s}]$)};
+    \node[below=6pt, font=\footnotesize\itshape, text=cRef!75, align=center] at (8.25,0) {Mechanical subsystem\\($\tau_m = J/b = 0.10\,[\mathrm{s}]$)};
+\end{tikzpicture}

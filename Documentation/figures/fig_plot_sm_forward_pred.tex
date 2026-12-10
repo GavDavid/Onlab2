@@ -1,0 +1,45 @@
+% pgfplots: Spring-Mass-Damper forward displacement predictions: fwd3 vs fwd6 (full 1000-pt grid + 50 meas)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 2,
+        vertical sep=0.90cm,
+        x descriptions at=edge bottom,
+    },
+    width=14.4cm,
+    height=3.25cm,
+    xmin=0, xmax=30,
+    xtick={0,5,10,15,20,25,30},
+    ymin=-0.105, ymax=0.12,
+    ytick={-0.10,-0.05,0,0.05,0.10},
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    grid=major,
+    title style={font=\footnotesize\bfseries, yshift=0pt},
+    ylabel={$x(t)$ [m]},
+]
+    % Top: Best hybrid run (fwd3: Partly Adam 6k + L-BFGS 200)
+    \nextgroupplot[
+        title={(a) \texttt{fwd3}: Partly Adam 6k + L-BFGS 200},
+        legend columns=2,
+        legend style={at={(0.5,1.0)}, anchor=south, yshift=0.80cm, font=\scriptsize, column sep=10pt},
+    ]
+    \addplot[only marks, mark=*, mark size=1.4pt, draw=cRef!60, fill=cRaw!55] table[x=tData, y=xData] {plot_data/sm_fwd_meas.dat};
+    \addlegendentry{Noisy measurements ($\sigma = 0.02\,[\mathrm{m}]$, $N_d=50$)}
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=xRef] {plot_data/sm_fwd_pred.dat};
+    \addlegendentry{\texttt{ode45} reference}
+    \addplot[cPINN, very thick] table[x=t, y=fwd3_partly_adam_lbfgs] {plot_data/sm_fwd_pred.dat};
+    \addlegendentry{PINN (\texttt{fwd3}: Partly Adam + L-BFGS)}
+    \addlegendimage{cNN, very thick}
+    \addlegendentry{PINN (\texttt{fwd6}: Stepped Adam + L-BFGS)}
+
+    % Bottom: Lowest-loss run (fwd6: Stepped Adam 20k + L-BFGS 100)
+    \nextgroupplot[
+        title={(b) \texttt{fwd6}: Stepped Adam 20k + L-BFGS 100},
+        xlabel={Time $t$ [s]},
+    ]
+    \addplot[only marks, mark=*, mark size=1.4pt, draw=cRef!60, fill=cRaw!55] table[x=tData, y=xData] {plot_data/sm_fwd_meas.dat};
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=xRef] {plot_data/sm_fwd_pred.dat};
+    \addplot[cNN, very thick] table[x=t, y=fwd6_stepped_adam_lbfgs] {plot_data/sm_fwd_pred.dat};
+\end{groupplot}
+\end{tikzpicture}

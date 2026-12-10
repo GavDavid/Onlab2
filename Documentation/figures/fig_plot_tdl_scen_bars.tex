@@ -1,0 +1,56 @@
+% pgfplots: Grouped bar comparison across all 4 Delayed Observer noise scenarios
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 1,
+        horizontal sep=2.0cm,
+    },
+    width=6.6cm,
+    height=3.90cm,
+    xmin=0.45, xmax=4.55,
+    xtick={1,2,3,4},
+    xticklabels={Scen 1\\Nom., Scen 2\\Mism., Scen 3\\No load, Scen 4\\+\texttt{loadEq}},
+    xticklabel style={align=center, font=\scriptsize},
+    grid=major,
+    xmajorgrids=false,
+]
+    % (a) Overall Load Torque RMSE (log scale with clear engineering decimal ticks)
+    \nextgroupplot[
+        ybar=1.8pt,
+        bar width=6.8pt,
+        title={(a) Overall Load Torque RMSE},
+        ylabel={Load Torque RMSE [Nm]},
+        ymode=log,
+        ymin=5e-3, ymax=2.6e-1,
+        ytick={5e-3,1e-2,2e-2,5e-2,1e-1,2e-1},
+        yticklabels={0.005,0.01,0.02,0.05,0.10,0.20},
+        log origin=infty,
+        legend columns=2,
+        legend style={at={(1.16,1.38)}, anchor=south, font=\scriptsize, column sep=10pt, cells={anchor=west}},
+    ]
+    \addplot[fill=cRaw!75, draw=cRef!65, line width=0.4pt] table[x=idx, y=loadAllRaw] {plot_data/dc_tdl_scen_summary.dat};
+    \addlegendentry{Raw \texttt{loadEq} / Raw sensor}
+    \addplot[fill=cIIR!80, draw=cIIR!90!black, line width=0.4pt] table[x=idx, y=loadAllIIR] {plot_data/dc_tdl_scen_summary.dat};
+    \addlegendentry{Tuned IIR ($\tau_f=0.03 / 0.09\,[\mathrm{s}]$)}
+    \addplot[fill=cNN!80, draw=cNN!90!black, line width=0.4pt] table[x=idx, y=loadAllNN] {plot_data/dc_tdl_scen_summary.dat};
+    \addlegendentry{Standard NN}
+    \addplot[fill=cPINN!85, draw=cPINN!95!black, line width=0.4pt] table[x=idx, y=loadAllPINN] {plot_data/dc_tdl_scen_summary.dat};
+    \addlegendentry{Delayed Observer PINN}
+
+    % (b) Angular velocity filtering RMSE (linear scale: highlights IIR lag vs PINN state filtering)
+    \nextgroupplot[
+        ybar=1.8pt,
+        bar width=6.8pt,
+        title={(b) Angular Velocity Filtering RMSE},
+        ylabel={$\omega$ RMSE [rad/s]},
+        ymin=0, ymax=0.095,
+        ytick={0,0.02,0.04,0.06,0.08},
+        scaled y ticks=false,
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+    \addplot[fill=cRaw!75, draw=cRef!65, line width=0.4pt] table[x=idx, y=wRaw] {plot_data/dc_tdl_scen_summary.dat};
+    \addplot[fill=cIIR!80, draw=cIIR!90!black, line width=0.4pt] table[x=idx, y=wIIR] {plot_data/dc_tdl_scen_summary.dat};
+    \addplot[fill=cNN!80, draw=cNN!90!black, line width=0.4pt] table[x=idx, y=wNN] {plot_data/dc_tdl_scen_summary.dat};
+    \addplot[fill=cPINN!85, draw=cPINN!95!black, line width=0.4pt] table[x=idx, y=wPINN] {plot_data/dc_tdl_scen_summary.dat};
+\end{groupplot}
+\end{tikzpicture}

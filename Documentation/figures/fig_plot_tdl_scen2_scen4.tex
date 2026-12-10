@@ -1,0 +1,88 @@
+% pgfplots: High-noise Delayed Observer scenarios (scen2, scen3, scen4, full 1001 pts)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 3,
+        vertical sep=2.48cm,
+    },
+    width=14.6cm,
+    height=3.05cm,
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    grid=major,
+    title style={font=\small\bfseries, yshift=0.56cm},
+    xlabel={Time $t$ [s]},
+    ylabel={$M_L(t)$ [Nm]},
+    legend style={at={(0.5,1.035)}, anchor=south, font=\scriptsize},
+    legend image post style={line width=1.15pt},
+]
+    % (a) Scenario 2: Low-to-High mismatch (0.001 -> 0.05)
+    \nextgroupplot[
+        title={(a) Scenario~2: Noise Mismatch ($0.001 \to 0.05$)},
+        xmin=0, xmax=10,
+        xtick={0,2,4,6,8,10},
+        ymin=-0.18, ymax=0.28,
+        ytick={-0.10,0.00,0.10,0.20},
+        legend columns=3,
+        legend style={column sep=12pt},
+    ]
+    \addplot[cNN!80, line width=0.55pt] table[x=t, y=loadNN] {plot_data/dc_tdl_scen2_mismatch_low_to_high.dat};
+    \addlegendentry{Standard NN}
+    \addplot[cPINN, line width=0.72pt] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen2_mismatch_low_to_high.dat};
+    \addlegendentry{PINN (no load labels)}
+    \addplot[cRef, line width=1.15pt, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen2_mismatch_low_to_high.dat};
+    \addlegendentry{True $M_L(t)$}
+
+    % (b) Scenario 3 vs Scenario 4: High-noise denoising (0.05/0.001 -> 0.05)
+    \nextgroupplot[
+        title={(b) Scenarios~3 and~4: High Noise Denoising ($0.05/0.001 \to 0.05$)},
+        xmin=0, xmax=10,
+        xtick={0,2,4,6,8,10},
+        ymin=-0.12, ymax=0.23,
+        ytick={-0.10,0.00,0.10,0.20},
+        legend columns=4,
+        legend style={column sep=8pt},
+    ]
+    % Neutral slate box marking the zoom region shown in Panel (c)
+    \fill[gray!12] (axis cs:4.1,-0.12) rectangle (axis cs:5.0,0.23);
+    \draw[cRef!55, densely dashed, line width=0.55pt] (axis cs:4.1,-0.12) -- (axis cs:4.1,0.23);
+    \draw[cRef!55, densely dashed, line width=0.55pt] (axis cs:5.0,-0.12) -- (axis cs:5.0,0.23);
+    \node[anchor=south, font=\tiny, text=cRef!85, draw=gray!35, line width=0.35pt, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.2pt, inner sep=1.2pt]
+        at (axis cs:4.55,-0.102) {Zoom (c)};
+    \addplot[cRed!55, line width=0.45pt] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen3_denoising_pinn_only.dat};
+    \addlegendentry{Scen.\ 3 PINN}
+    \addplot[cIIR, line width=0.85pt] table[x=t, y=loadIIR] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{IIR}
+    \addplot[cPINN, line width=0.78pt] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{Scen.\ 4 PINN+\texttt{loadEq}}
+    \addplot[cRef, line width=1.15pt, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{True $M_L(t)$}
+
+    % (c) Zoomed step at t = 4.5 s in Scenario 4
+    \nextgroupplot[
+        height=3.55cm,
+        title={(c) Scenario~4: Zoomed Load Step at $t = 4.5\,[\mathrm{s}]$},
+        xmin=4.1, xmax=5.0,
+        xtick={4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0},
+        xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+        ymin=0.02, ymax=0.185,
+        ytick={0.04,0.08,0.12,0.16},
+        legend columns=4,
+        legend style={column sep=10pt},
+    ]
+    % Subtle +-0.10 s step evaluation window
+    \fill[cGold!12] (axis cs:4.40,0.02) rectangle (axis cs:4.60,0.185);
+    \draw[cGold!75!black, densely dotted, line width=0.6pt] (axis cs:4.40,0.02) -- (axis cs:4.40,0.185);
+    \draw[cGold!75!black, densely dotted, line width=0.6pt] (axis cs:4.60,0.02) -- (axis cs:4.60,0.185);
+    \node[anchor=north, font=\tiny\bfseries, text=cGold!55!black, align=center]
+        at (axis cs:4.50,0.174) {Step window\\[-0.5pt]($\pm 0.10\,[\mathrm{s}]$)};
+    \addplot[cIIR, line width=1.20pt] table[x=t, y=loadIIR] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{IIR}
+    \addplot[cPINN, line width=1.35pt] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{PINN+\texttt{loadEq}}
+    \addplot[cNN!90, line width=0.95pt, densely dashdotted] table[x=t, y=loadNN] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{Standard NN}
+    \addplot[cRef, line width=1.15pt, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen4_denoising_pinn_loadEq.dat};
+    \addlegendentry{True $M_L(t)$}
+\end{groupplot}
+\end{tikzpicture}

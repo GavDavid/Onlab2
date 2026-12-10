@@ -11,18 +11,37 @@ Kt = 0.1; % motor torque constant [Nm/A]
 Ke = 0.1; % back EMF constant [Vs/rad]
 
 y0 = [0; 0; 0]; % initial state: [current; angular velocity; angular position]
-t = linspace(0, 10, 1000); 
+dt = 0.01;
+t = (0:dt:20)'; % 20 s, 2001 minta (azonos dt = 0.01 s mintavétel)
 
-% Változó feszültség (több felfutó és lefutó lépcsővel: 4 V - 12 V) és eltolt idejű terhelés (0 - 0.2 Nm)
-U = @(t) 6 * (t < 2.0) + 12 * (t >= 2.0 & t < 4.0) + 8 * (t >= 4.0 & t < 6.0) + 4 * (t >= 6.0 & t < 8.0) + 11 * (t >= 8.0 & t < 9.0) + 6 * (t >= 9.0);
-load_torque = @(t) 0 * (t < 1.0) + 0.1 * (t >= 1.0 & t < 3.0) + 0.2 * (t >= 3.0 & t < 5.0) + 0.05 * (t >= 5.0 & t < 7.0) + 0.15 * (t >= 7.0 & t < 8.5) + 0 * (t >= 8.5);
+% Gazdagabb tanítóprofil (3 szakasz, széles (U, M_L) munkapont-lefedéssel):
+%   1) 0 - 12 s: többszintű, aszinkron lépcsők (U: 3.5-13 V, M_L: 0-0.22 Nm)
+%   2) 12 - 16 s: folyamatos rámpa + szinuszos gerjesztés (köztes munkapontok, sima tranziensek)
+%   3) 16 - 20 s: gyorsabb kombinált / közeli lépcsők (kis és nagy ugrások, 0-ra visszaesés)
+
+tU_steps = [0, 1.2, 2.5, 3.8, 5.0, 6.2, 7.4, 8.6, 9.8, 11.0, 12.0, ...
+            16.0, 16.8, 17.6, 18.4, 19.2, 20.1];
+U_levels = [6.0, 12.0, 8.0, 4.0, 11.0, 5.0, 13.0, 7.0, 9.5, 3.5, 6.0, ...
+            10.5, 4.5, 12.5, 6.5, 9.0, 9.0];
+
+tM_steps = [0, 0.7, 1.8, 2.9, 3.5, 4.4, 5.4, 6.6, 7.1, 8.0, 9.1, 10.3, 11.2, 12.0, ...
+            16.0, 16.5, 17.2, 18.0, 18.8, 19.4, 20.1];
+M_levels = [0.00, 0.08, 0.18, 0.04, 0.12, 0.02, 0.22, 0.06, 0.16, 0.20, 0.10, 0.03, 0.14, 0.00, ...
+            0.05, 0.19, 0.09, 0.15, 0.00, 0.11, 0.11];
+
+U = @(tau) (tau < 12.0 | tau >= 16.0) .* interp1(tU_steps, U_levels, tau, 'previous', 'extrap') + ...
+           (tau >= 12.0 & tau < 16.0) .* (8.0 + 3.5 * sin(2*pi*0.35*(tau - 12.0)) + 0.5 * (tau - 14.0));
+
+load_torque = @(tau) (tau < 12.0 | tau >= 16.0) .* interp1(tM_steps, M_levels, tau, 'previous', 'extrap') + ...
+                     (tau >= 12.0 & tau < 16.0) .* (0.10 + 0.08 * sin(2*pi*0.55*(tau - 12.0) + 0.7) + 0.015 * (tau - 12.0));
 
 % State equations
-eq = @(t, y) [(U(t) - R*y(1) - Ke*y(2))/L;
-              (Kt*y(1) - b*y(2) - load_torque(t))/J;
-              y(2)];
+eq = @(tau, y) [(U(tau) - R*y(1) - Ke*y(2))/L;
+                (Kt*y(1) - b*y(2) - load_torque(tau))/J;
+                y(2)];
 
-[t, y] = ode45(eq, t, y0);
+opts = odeset('MaxStep', 0.005);
+[t, y] = ode45(eq, t, y0, opts);
 
 U = U(t);
 load_torque = load_torque(t);

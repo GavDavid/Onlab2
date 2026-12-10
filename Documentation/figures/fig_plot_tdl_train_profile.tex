@@ -1,0 +1,74 @@
+% pgfplots: Delayed Observer 20-second 3-phase training profile (all 2001 points, zero downsampling)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 4,
+        vertical sep=0.50cm,
+        x descriptions at=edge bottom,
+    },
+    width=14.4cm,
+    height=3.0cm,
+    xmin=0, xmax=20,
+    xtick={0,2,4,6,8,10,12,14,16,18,20},
+    grid=major,
+]
+    % (1) Applied voltage u_a(t)
+    \nextgroupplot[
+        ylabel={$u_a(t)$ [V]},
+        ymin=2.5, ymax=18.2,
+        ytick={4,8,12},
+        legend columns=2,
+        legend style={at={(0.5,1.12)}, anchor=south, font=\scriptsize, column sep=10pt},
+    ]
+    \fill[gray!8] (axis cs:12,2.5) rectangle (axis cs:16,18.2);
+    \addplot[cAccent, thick] table[x=t, y=U] {plot_data/dc_tdl_train_profile.dat};
+    \addlegendentry{Voltage $u_a(t)$}
+    \addlegendimage{cNN, thick}
+    \addlegendentry{Load torque $M_L(t)$}
+    \addlegendimage{cRaw, thin}
+    \addlegendentry{Noisy meas. ($\sigma = 0.01$)}
+    \addlegendimage{cRef, thick}
+    \addlegendentry{\texttt{ode45} noiseless state}
+    \draw[dashed, gray!65, thin] (axis cs:12,2.5) -- (axis cs:12,18.2);
+    \draw[dashed, gray!65, thin] (axis cs:16,2.5) -- (axis cs:16,18.2);
+    \node[font=\scriptsize\itshape, text=cRef!75] at (axis cs:6.0,15.0) {Phase 1: voltage and load steps};
+    \node[font=\scriptsize\itshape, text=cRef!75] at (axis cs:14.0,15.0) {Phase 2: ramp/sine};
+    \node[font=\scriptsize\itshape, text=cRef!75] at (axis cs:18.0,15.0) {Phase 3: rapid};
+
+    % (2) Load torque M_L(t)
+    \nextgroupplot[
+        ylabel={$M_L(t)$ [Nm]},
+        ymin=-0.02, ymax=0.26,
+        ytick={0,0.1,0.2},
+    ]
+    \fill[gray!8] (axis cs:12,-0.02) rectangle (axis cs:16,0.26);
+    \addplot[cNN, thick] table[x=t, y=loadRef] {plot_data/dc_tdl_train_profile.dat};
+    \draw[dashed, gray!65, thin] (axis cs:12,-0.02) -- (axis cs:12,0.26);
+    \draw[dashed, gray!65, thin] (axis cs:16,-0.02) -- (axis cs:16,0.26);
+
+    % (3) Armature current i(t)
+    \nextgroupplot[
+        ylabel={$i(t)$ [A]},
+        ymin=-0.4, ymax=7.0,
+        ytick={0,2,4,6},
+    ]
+    \fill[gray!8] (axis cs:12,-0.4) rectangle (axis cs:16,7.0);
+    \addplot[cRaw, very thin] table[x=t, y=iMeas] {plot_data/dc_tdl_train_profile.dat};
+    \addplot[cPINN, semithick] table[x=t, y=iRef] {plot_data/dc_tdl_train_profile.dat};
+    \draw[dashed, gray!65, thin] (axis cs:12,-0.4) -- (axis cs:12,7.0);
+    \draw[dashed, gray!65, thin] (axis cs:16,-0.4) -- (axis cs:16,7.0);
+
+    % (4) Angular velocity omega(t)
+    \nextgroupplot[
+        xlabel={Time $t$ [s]},
+        ylabel={$\omega(t)$ [rad/s]},
+        ymin=-0.15, ymax=2.75,
+        ytick={0,1,2},
+    ]
+    \fill[gray!8] (axis cs:12,-0.15) rectangle (axis cs:16,2.75);
+    \addplot[cRaw, very thin] table[x=t, y=wMeas] {plot_data/dc_tdl_train_profile.dat};
+    \addplot[cRef, semithick] table[x=t, y=wRef] {plot_data/dc_tdl_train_profile.dat};
+    \draw[dashed, gray!65, thin] (axis cs:12,-0.15) -- (axis cs:12,2.75);
+    \draw[dashed, gray!65, thin] (axis cs:16,-0.15) -- (axis cs:16,2.75);
+\end{groupplot}
+\end{tikzpicture}

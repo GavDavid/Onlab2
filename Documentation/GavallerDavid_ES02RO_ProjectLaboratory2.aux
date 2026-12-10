@@ -1,0 +1,185 @@
+\relax 
+\providecommand \babel@aux [2]{\global \let \babel@toc \@gobbletwo }
+\@nameuse{bbl@beforestart}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\abx@aux@refcontext{none/global//global/global/global}
+\babel@aux{english}{}
+\abx@aux@cite{0}{SINDy2016}
+\abx@aux@segm{0}{0}{SINDy2016}
+\abx@aux@cite{0}{Raissi2017a}
+\abx@aux@segm{0}{0}{Raissi2017a}
+\abx@aux@cite{0}{Raissi2017b}
+\abx@aux@segm{0}{0}{Raissi2017b}
+\abx@aux@cite{0}{Baydin2018}
+\abx@aux@segm{0}{0}{Baydin2018}
+\abx@aux@cite{0}{MathWorksODE45}
+\abx@aux@segm{0}{0}{MathWorksODE45}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{3}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{3}{Introduction}{section.1}{}}
+\abx@aux@cite{0}{Raissi2017a}
+\abx@aux@segm{0}{0}{Raissi2017a}
+\abx@aux@cite{0}{Raissi2017a}
+\abx@aux@segm{0}{0}{Raissi2017a}
+\abx@aux@cite{0}{Raissi2017b}
+\abx@aux@segm{0}{0}{Raissi2017b}
+\abx@aux@cite{0}{Baydin2018}
+\abx@aux@segm{0}{0}{Baydin2018}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Theoretical Background}{4}{section.2}\protected@file@percent }
+\newlabel{sec:theory}{{2}{4}{Theoretical Background}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Physics-Informed Neural Networks}{4}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:general-ode}{{1}{4}{Physics-Informed Neural Networks}{equation.1}{}}
+\newlabel{eq:general-residual}{{2}{4}{Physics-Informed Neural Networks}{equation.2}{}}
+\newlabel{eq:general-loss}{{3}{4}{Physics-Informed Neural Networks}{equation.3}{}}
+\abx@aux@cite{0}{Wang2020}
+\abx@aux@segm{0}{0}{Wang2020}
+\abx@aux@cite{0}{Kingma2015}
+\abx@aux@segm{0}{0}{Kingma2015}
+\abx@aux@cite{0}{MathWorksLBFGS}
+\abx@aux@segm{0}{0}{MathWorksLBFGS}
+\abx@aux@cite{0}{Wang2020}
+\abx@aux@segm{0}{0}{Wang2020}
+\abx@aux@cite{0}{Antonelo2021}
+\abx@aux@segm{0}{0}{Antonelo2021}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Automatic Differentiation and Network Architecture}{5}{subsection.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Continuous time PINN training workflow in MATLAB using \texttt  {dlnetwork}, \texttt  {dlfeval}, and \texttt  {dlgradient}.}}{5}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pinn-architecture}{{1}{5}{Continuous time PINN training workflow in MATLAB using \texttt {dlnetwork}, \texttt {dlfeval}, and \texttt {dlgradient}}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Optimizers and Loss Balancing}{5}{subsection.2.3}\protected@file@percent }
+\abx@aux@cite{0}{Hagan2014}
+\abx@aux@segm{0}{0}{Hagan2014}
+\abx@aux@cite{0}{MathWorksODE45}
+\abx@aux@segm{0}{0}{MathWorksODE45}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Time Input PINNs vs.\ Window Observers}{6}{subsection.2.4}\protected@file@percent }
+\newlabel{eq:rmse}{{4}{6}{Time Input PINNs vs.\ Window Observers}{equation.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Spring Mass Damper System}{7}{section.3}\protected@file@percent }
+\newlabel{sec:spring-mass}{{3}{7}{Spring Mass Damper System}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Physical Model and Loss Function}{7}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 1D linear spring mass damper system.}}{7}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:spring-mass-schema}{{2}{7}{1D linear spring mass damper system}{figure.caption.3}{}}
+\newlabel{eq:sm-ode}{{5}{7}{Physical Model and Loss Function}{equation.5}{}}
+\newlabel{eq:sm-loss}{{7}{7}{Physical Model and Loss Function}{equation.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Forward Problem and Optimizer Comparison}{7}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Forward PINN optimizer comparison on the spring mass damper system ($m=1.0\,[\mathrm  {kg}]$, $c=0.25\,[\mathrm  {Ns/m}]$, $k=1.0\,[\mathrm  {N/m}]$, $t_{\max }=30\,[\mathrm  {s}]$, $\sigma = 0.02\,[\mathrm  {m}]$, \texttt  {rng(42)}).}}{8}{table.caption.4}\protected@file@percent }
+\newlabel{tab:sm-forward}{{1}{8}{Forward PINN optimizer comparison on the spring mass damper system ($m=1.0\,[\mathrm {kg}]$, $c=0.25\,[\mathrm {Ns/m}]$, $k=1.0\,[\mathrm {N/m}]$, $t_{\max }=30\,[\mathrm {s}]$, $\sigma = 0.02\,[\mathrm {m}]$, \texttt {rng(42)})}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Training loss curves for the spring mass damper forward runs during Adam (a) and L-BFGS (b).}}{8}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:sm-forward-loss}{{3}{8}{Training loss curves for the spring mass damper forward runs during Adam (a) and L-BFGS (b)}{figure.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Forward PINN displacement comparison between the run with the lowest RMSE and the run with the lowest loss ($\sigma = 0.02\,[\mathrm  {m}]$).}}{9}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:sm-forward-pred}{{4}{9}{Forward PINN displacement comparison between the run with the lowest RMSE and the run with the lowest loss ($\sigma = 0.02\,[\mathrm {m}]$)}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Parameter Identification Under Low and High Noise}{9}{subsection.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Inverse PINN parameter identification on the spring mass damper system ($c_{\mathrm  {true}}=0.25\,[\mathrm  {Ns/m}]$, $k_{\mathrm  {true}}=0.90\,[\mathrm  {N/m}]$, $c_{\mathrm  {init}}=0.10$, $k_{\mathrm  {init}}=0.50$, $\lambda _{\mathrm  {data}}=1$, $N_d=N_c=50$, \texttt  {rng(42)}).}}{9}{table.caption.7}\protected@file@percent }
+\newlabel{tab:sm-inverse}{{2}{9}{Inverse PINN parameter identification on the spring mass damper system ($c_{\mathrm {true}}=0.25\,[\mathrm {Ns/m}]$, $k_{\mathrm {true}}=0.90\,[\mathrm {N/m}]$, $c_{\mathrm {init}}=0.10$, $k_{\mathrm {init}}=0.50$, $\lambda _{\mathrm {data}}=1$, $N_d=N_c=50$, \texttt {rng(42)})}{table.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Spring mass damper inverse PINN under low noise (\texttt  {inv1}, $\sigma = 0.002\,[\mathrm  {m}]$, $\lambda _{\mathrm  {phys}} = 5$): (a) displacement fit, (b) estimated $\hat  {c}$, and (c) estimated $\hat  {k}$.}}{10}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:sm-inv-low}{{5}{10}{Spring mass damper inverse PINN under low noise (\texttt {inv1}, $\sigma = 0.002\,[\mathrm {m}]$, $\lambda _{\mathrm {phys}} = 5$): (a) displacement fit, (b) estimated $\hat {c}$, and (c) estimated $\hat {k}$}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Inverse PINN sweep under high noise ($\sigma = 0.020\,[\mathrm  {m}]$): (a) estimated $\hat  {c}$ and $\hat  {k}$ versus $\lambda _{\mathrm  {phys}}$, and (b) displacement fits.}}{10}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:sm-inv-high}{{6}{10}{Inverse PINN sweep under high noise ($\sigma = 0.020\,[\mathrm {m}]$): (a) estimated $\hat {c}$ and $\hat {k}$ versus $\lambda _{\mathrm {phys}}$, and (b) displacement fits}{figure.caption.9}{}}
+\abx@aux@cite{0}{Sami2021}
+\abx@aux@segm{0}{0}{Sami2021}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Brushed DC Motor: Time Input PINN Versions}{11}{section.4}\protected@file@percent }
+\newlabel{sec:dcmotor-basic}{{4}{11}{Brushed DC Motor: Time Input PINN Versions}{section.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Schematic of the permanent magnet brushed DC motor model.}}{11}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:dcmotor-schema}{{7}{11}{Schematic of the permanent magnet brushed DC motor model}{figure.caption.11}{}}
+\newlabel{eq:dc-elec}{{8}{11}{DC Motor Model and Parameters}{equation.8}{}}
+\newlabel{eq:dc-mech}{{9}{11}{DC Motor Model and Parameters}{equation.9}{}}
+\newlabel{eq:dc-pos}{{10}{11}{DC Motor Model and Parameters}{equation.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Nominal DC motor parameters used in all simulations.}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:dc-params}{{3}{11}{Nominal DC motor parameters used in all simulations}{table.caption.12}{}}
+\newlabel{eq:dc-res-i}{{11}{12}{DC Motor Model and Parameters}{equation.11}{}}
+\newlabel{eq:dc-res-w}{{12}{12}{DC Motor Model and Parameters}{equation.12}{}}
+\newlabel{eq:dc-res-th}{{13}{12}{DC Motor Model and Parameters}{equation.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Constant Voltage Forward Model (Stage 1)}{12}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:dc-stage1}{{4.1}{12}{Constant Voltage Forward Model (Stage 1)}{subsection.4.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces DC motor Stage~1 forward PINN prediction versus \texttt  {ode45} reference ($U_0 = 12\,[\mathrm  {V}]$, $M_L = 0\,[\mathrm  {Nm}]$, $N_d = 50$).}}{12}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:dc-stage1}{{8}{12}{DC motor Stage~1 forward PINN prediction versus \texttt {ode45} reference ($U_0 = 12\,[\mathrm {V}]$, $M_L = 0\,[\mathrm {Nm}]$, $N_d = 50$)}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Parameter Identification with Fewer Data Points (Stage 2)}{12}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:dc-stage2}{{4.2}{12}{Parameter Identification with Fewer Data Points (Stage 2)}{subsection.4.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Stage~2 DC motor parameter identification with decreasing training data points $N_d$ ($J_{\mathrm  {true}}=0.02\,[\mathrm  {kg\cdot m^2}]$, $b_{\mathrm  {true}}=0.20\,[\mathrm  {Nms/rad}]$, $N_c=50$, 10,000 Adam iterations).}}{13}{table.caption.14}\protected@file@percent }
+\newlabel{tab:dc-sparsity}{{4}{13}{Stage~2 DC motor parameter identification with decreasing training data points $N_d$ ($J_{\mathrm {true}}=0.02\,[\mathrm {kg\cdot m^2}]$, $b_{\mathrm {true}}=0.20\,[\mathrm {Nms/rad}]$, $N_c=50$, 10,000 Adam iterations)}{table.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Stage~2 test with fewer data points: (a) state RMSE and (b) relative error of estimated $J$ and $b$ as $N_d$ drops from $50$ to $1$.}}{13}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:dc-sparsity}{{9}{13}{Stage~2 test with fewer data points: (a) state RMSE and (b) relative error of estimated $J$ and $b$ as $N_d$ drops from $50$ to $1$}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Changing Terminal Voltage (Stage 3)}{13}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:dc-stage3}{{4.3}{13}{Changing Terminal Voltage (Stage 3)}{subsection.4.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces DC motor Stage~3 prediction versus \texttt  {ode45} with stepped voltage ($u_a: 6 \to 12 \to 4 \to 9\,[\mathrm  {V}]$, $N_d = N_c = 50$).}}{14}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:dc-stage3}{{10}{14}{DC motor Stage~3 prediction versus \texttt {ode45} with stepped voltage ($u_a: 6 \to 12 \to 4 \to 9\,[\mathrm {V}]$, $N_d = N_c = 50$)}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Dynamic Load Torque and Limits of Time Input PINNs (Stage 4)}{14}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:dc-stage4}{{4.4}{14}{Dynamic Load Torque and Limits of Time Input PINNs (Stage 4)}{subsection.4.4}{}}
+\newlabel{eq:load-change-loss}{{14}{14}{Dynamic Load Torque and Limits of Time Input PINNs (Stage 4)}{equation.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Summary of the basic DC motor PINN stages with time as input (excluding the Stage~2 series in Table~\ref {tab:dc-sparsity}, \texttt  {rng(42)}).}}{14}{table.caption.17}\protected@file@percent }
+\newlabel{tab:dc-stages-overview}{{5}{14}{Summary of the basic DC motor PINN stages with time as input (excluding the Stage~2 series in Table~\ref {tab:dc-sparsity}, \texttt {rng(42)})}{table.caption.17}{}}
+\abx@aux@cite{0}{Antonelo2021}
+\abx@aux@segm{0}{0}{Antonelo2021}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces DC motor Stage~4 prediction versus \texttt  {ode45} with an unknown load pulse ($M_L = 0.1\,[\mathrm  {Nm}]$ on $[2.5, 7.5)\,[\mathrm  {s}]$, $U_0 = 6\,[\mathrm  {V}]$).}}{15}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:dc-stage4}{{11}{15}{DC motor Stage~4 prediction versus \texttt {ode45} with an unknown load pulse ($M_L = 0.1\,[\mathrm {Nm}]$ on $[2.5, 7.5)\,[\mathrm {s}]$, $U_0 = 6\,[\mathrm {V}]$)}{figure.caption.18}{}}
+\abx@aux@cite{0}{Hagan2014}
+\abx@aux@segm{0}{0}{Hagan2014}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Tapped Delay Line Delayed Observer PINN}{16}{section.5}\protected@file@percent }
+\newlabel{sec:delayed-observer}{{5}{16}{Tapped Delay Line Delayed Observer PINN}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Window Input and Preventing Data Leakage}{16}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:tdl-input}{{15}{16}{Window Input and Preventing Data Leakage}{equation.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Causal tapped delay line (TDL) Delayed Observer PINN architecture using 12 past steps.}}{16}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:tdl-diagram}{{12}{16}{Causal tapped delay line (TDL) Delayed Observer PINN architecture using 12 past steps}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Midpoint Differences and Normalized Loss}{17}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:delayed-loss}{{21}{17}{Midpoint Differences and Normalized Loss}{equation.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Training Data and Unseen Test Profile}{17}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Training profile in three parts ($20\,[\mathrm  {s}]$, $\Delta t = 0.01\,[\mathrm  {s}]$) for the Delayed Observer PINN ($\sigma = 0.01$).}}{18}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:dc-delayed-train}{{13}{18}{Training profile in three parts ($20\,[\mathrm {s}]$, $\Delta t = 0.01\,[\mathrm {s}]$) for the Delayed Observer PINN ($\sigma = 0.01$)}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Noise and Denoising Tests}{19}{subsection.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Delayed Observer results across the four noise and denoising scenarios on the unseen $10\,[\mathrm  {s}]$ test profile ($\lambda _{\mathrm  {phys}} = 5$, $\lambda _{\mathrm  {data}} = 20$, 20,000 Adam iterations, \texttt  {rng(42)}). Bold marks the lowest RMSE in each column per scenario.}}{19}{table.caption.21}\protected@file@percent }
+\newlabel{tab:tdl-all-scenarios}{{6}{19}{Delayed Observer results across the four noise and denoising scenarios on the unseen $10\,[\mathrm {s}]$ test profile ($\lambda _{\mathrm {phys}} = 5$, $\lambda _{\mathrm {data}} = 20$, 20,000 Adam iterations, \texttt {rng(42)}). Bold marks the lowest RMSE in each column per scenario}{table.caption.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Scenario~1 (nominal noise, $\sigma = 0.01$) load torque estimation on the unseen test profile: (a) raw \texttt  {loadEq}, (b) first order IIR filter, and (c) standard NN compared with the Delayed Observer PINN.}}{20}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:tdl-scen1}{{14}{20}{Scenario~1 (nominal noise, $\sigma = 0.01$) load torque estimation on the unseen test profile: (a) raw \texttt {loadEq}, (b) first order IIR filter, and (c) standard NN compared with the Delayed Observer PINN}{figure.caption.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Zoomed view of the load step at $t = 4.5\,[\mathrm  {s}]$ ($0.05 \to 0.12\,[\mathrm  {Nm}]$) in Scenario~1.}}{20}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:tdl-scen1-zoom}{{15}{20}{Zoomed view of the load step at $t = 4.5\,[\mathrm {s}]$ ($0.05 \to 0.12\,[\mathrm {Nm}]$) in Scenario~1}{figure.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Comparison across Scenarios~1--4: (a) overall load torque RMSE (log scale) and (b) angular velocity RMSE.}}{21}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:tdl-bars}{{16}{21}{Comparison across Scenarios~1--4: (a) overall load torque RMSE (log scale) and (b) angular velocity RMSE}{figure.caption.24}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Delayed Observer results under high noise ($\sigma _{\mathrm  {test}} = 0.05$): (a) Scenario~2 noise mismatch, (b) Scenarios~3 and~4 denoising, and (c) zoomed step at $t = 4.5\,[\mathrm  {s}]$ in Scenario~4.}}{21}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:tdl-scen2-4}{{17}{21}{Delayed Observer results under high noise ($\sigma _{\mathrm {test}} = 0.05$): (a) Scenario~2 noise mismatch, (b) Scenarios~3 and~4 denoising, and (c) zoomed step at $t = 4.5\,[\mathrm {s}]$ in Scenario~4}{figure.caption.25}{}}
+\abx@aux@cite{0}{MathWorksFriction}
+\abx@aux@segm{0}{0}{MathWorksFriction}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Effect of the Physics Weight $\lambda _{\mathrm  {phys}}$}{22}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:lambda-sweep}{{5.5}{22}{Effect of the Physics Weight \texorpdfstring {$\lambda _{\mathrm {phys}}$}{lambda\_phys}}{subsection.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Effect of $\lambda _{\mathrm  {phys}}$ in the Scenario~4 denoising setup ($\lambda _{\mathrm  {data}} = 20$, $\sigma _{\mathrm  {in}}=0.05$, $\sigma _{\mathrm  {tgt}}=0.001$, $\sigma _{\mathrm  {test}}=0.05$, $\tau _f=0.09\,[\mathrm  {s}]$). Bold values in the default $5{:}20$ row show the lowest RMSE among the PINN ($\lambda _{\mathrm  {phys}} > 0$) runs.}}{22}{table.caption.26}\protected@file@percent }
+\newlabel{tab:tdl-lambda-sweep}{{7}{22}{Effect of $\lambda _{\mathrm {phys}}$ in the Scenario~4 denoising setup ($\lambda _{\mathrm {data}} = 20$, $\sigma _{\mathrm {in}}=0.05$, $\sigma _{\mathrm {tgt}}=0.001$, $\sigma _{\mathrm {test}}=0.05$, $\tau _f=0.09\,[\mathrm {s}]$). Bold values in the default $5{:}20$ row show the lowest RMSE among the PINN ($\lambda _{\mathrm {phys}} > 0$) runs}{table.caption.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Delayed Observer $\lambda _{\mathrm  {phys}}$ sweep ($\lambda _{\mathrm  {data}} = 20$): (a) Overall, Plateau, and Step load torque RMSE versus $\lambda _{\mathrm  {phys}}:\lambda _{\mathrm  {data}}$, and (b) zoomed step at $t = 4.5\,[\mathrm  {s}]$ ($\lambda _p$ denotes $\lambda _{\mathrm  {phys}}$).}}{22}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:tdl-lambda-sweep}{{18}{22}{Delayed Observer $\lambda _{\mathrm {phys}}$ sweep ($\lambda _{\mathrm {data}} = 20$): (a) Overall, Plateau, and Step load torque RMSE versus $\lambda _{\mathrm {phys}}:\lambda _{\mathrm {data}}$, and (b) zoomed step at $t = 4.5\,[\mathrm {s}]$ ($\lambda _p$ denotes $\lambda _{\mathrm {phys}}$)}{figure.caption.27}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Extension to Unknown Nonlinear Friction}{23}{section.6}\protected@file@percent }
+\newlabel{sec:nonlin-friction}{{6}{23}{Extension to Unknown Nonlinear Friction}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Nonlinear Friction Model and Unloaded Calibration}{23}{subsection.6.1}\protected@file@percent }
+\newlabel{eq:nonlin-fric}{{22}{23}{Nonlinear Friction Model and Unloaded Calibration}{equation.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Two Network Architecture (\texttt  {netPINN} + \texttt  {netFric})}{23}{subsection.6.2}\protected@file@percent }
+\newlabel{eq:nonlin-res}{{24}{23}{Two Network Architecture (\texttt {netPINN} + \texttt {netFric})}{equation.24}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Dual PINN architecture (\texttt  {netPINN} + \texttt  {netFric}) for nonlinear friction and load torque estimation.}}{24}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:dual-fric-schema}{{19}{24}{Dual PINN architecture (\texttt {netPINN} + \texttt {netFric}) for nonlinear friction and load torque estimation}{figure.caption.28}{}}
+\newlabel{eq:unloaded-loss}{{25}{24}{Two Network Architecture (\texttt {netPINN} + \texttt {netFric})}{equation.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Results: Nominal and Denoising Tests}{24}{subsection.6.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Nonlinear friction results on the unseen $10\,[\mathrm  {s}]$ test profile for nominal noise and denoising under high noise ($\lambda _{\mathrm  {phys}} = 1$, $\lambda _{\mathrm  {data}} = 20$, 20,000 Adam iterations, \texttt  {rng(23)}).}}{25}{table.caption.29}\protected@file@percent }
+\newlabel{tab:bench-nonlin}{{8}{25}{Nonlinear friction results on the unseen $10\,[\mathrm {s}]$ test profile for nominal noise and denoising under high noise ($\lambda _{\mathrm {phys}} = 1$, $\lambda _{\mathrm {data}} = 20$, 20,000 Adam iterations, \texttt {rng(23)})}{table.caption.29}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Learned nonlinear friction curve $T_{\mathrm  {fric}}(\omega )$ compared to the true curve and the linear fit $b_{\mathrm  {lin}}\omega $: (a) nominal noise ($\sigma = 0.01$) and (b) denoising under high noise ($\sigma _{\mathrm  {in}} = 0.05$, $\sigma _{\mathrm  {tgt}} = 0.001$).}}{25}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:fric-curve}{{20}{25}{Learned nonlinear friction curve $T_{\mathrm {fric}}(\omega )$ compared to the true curve and the linear fit $b_{\mathrm {lin}}\omega $: (a) nominal noise ($\sigma = 0.01$) and (b) denoising under high noise ($\sigma _{\mathrm {in}} = 0.05$, $\sigma _{\mathrm {tgt}} = 0.001$)}{figure.caption.30}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Load torque estimation on the unseen test profile with unknown nonlinear friction at nominal noise ($\sigma = 0.01$). Vertical dotted lines mark the voltage steps ($t = 3\,[\mathrm  {s}], 7\,[\mathrm  {s}]$).}}{26}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:bench-nonlin1}{{21}{26}{Load torque estimation on the unseen test profile with unknown nonlinear friction at nominal noise ($\sigma = 0.01$). Vertical dotted lines mark the voltage steps ($t = 3\,[\mathrm {s}], 7\,[\mathrm {s}]$)}{figure.caption.31}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces Load torque estimation on the unseen test profile with unknown nonlinear friction in the denoising case ($\sigma _{\mathrm  {test}} = 0.05$).}}{26}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:bench-nonlin2}{{22}{26}{Load torque estimation on the unseen test profile with unknown nonlinear friction in the denoising case ($\sigma _{\mathrm {test}} = 0.05$)}{figure.caption.32}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Summary and Future Work}{27}{section.7}\protected@file@percent }
+\newlabel{sec:summary}{{7}{27}{Summary and Future Work}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Summary}{27}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations:}{27}{section*.33}\protected@file@percent }
+\abx@aux@cite{0}{Wang2020}
+\abx@aux@segm{0}{0}{Wang2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Future Work}{28}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{29}{section*.34}\protected@file@percent }
+\abx@aux@read@bbl@mdfivesum{C64B69AEC987A19299BCE62321F96052}
+\abx@aux@defaultrefcontext{0}{SINDy2016}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Raissi2017a}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Raissi2017b}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Baydin2018}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{MathWorksODE45}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Wang2020}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Kingma2015}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{MathWorksLBFGS}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Antonelo2021}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Hagan2014}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Sami2021}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{MathWorksFriction}{none/global//global/global/global}
+\gdef \@abspage@last{30}

@@ -1,0 +1,6 @@
+figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2.pdf: plot_data/sm_fwd5_stepped_adam_loss_adam.dat
+figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2.pdf: plot_data/sm_fwd1_adam_only_loss_adam.dat
+figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2.pdf: plot_data/sm_fwd4_lbfgs_only_loss_lbfgs.dat
+figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2.pdf: plot_data/sm_fwd3_partly_adam_lbfgs_loss_lbfgs.dat
+figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2.pdf: plot_data/sm_fwd2_adam_lbfgs_loss_lbfgs.dat
+figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2.pdf: plot_data/sm_fwd6_stepped_adam_lbfgs_loss_lbfgs.dat

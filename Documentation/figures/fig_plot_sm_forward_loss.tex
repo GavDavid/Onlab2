@@ -1,0 +1,70 @@
+% pgfplots: Spring-Mass-Damper forward training loss (Adam & L-BFGS phases, full resolution)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 2,
+        vertical sep=2.75cm,
+    },
+    width=14.0cm,
+    height=2.70cm,
+    ymode=log,
+    grid=major,
+    ylabel={Total Loss $\mathcal{L}$},
+    title style={font=\small\bfseries, yshift=0.58cm},
+]
+    % Panel (a): Distinct Adam schedules (all 20,000 points, zero downsampling)
+    \nextgroupplot[
+        title={(a) Adam Optimization Phase (20,000 Iterations)},
+        xlabel={Adam Iteration},
+        xmin=0, xmax=20000,
+        xtick={0,2500,5000,7500,10000,12500,15000,17500,20000},
+        scaled x ticks=false,
+        xticklabels={0,2.5k,5k,7.5k,10k,12.5k,15k,17.5k,20k},
+        ymin=2e-4, ymax=3e-2,
+        ytick={2e-4,1e-3,5e-3,2e-2},
+        yticklabels={$2\!\cdot\!10^{-4}$,$10^{-3}$,$5\!\cdot\!10^{-3}$,$2\!\cdot\!10^{-2}$},
+        legend columns=2,
+        legend style={at={(0.5,1.035)}, anchor=south, font=\scriptsize, column sep=12pt},
+    ]
+    % Subtle LR step markers for Stepped Adam (5k, 10k, 15k)
+    \draw[densely dotted, gray!55, line width=0.5pt] (axis cs:5000,2e-4) -- (axis cs:5000,3e-2);
+    \draw[densely dotted, gray!55, line width=0.5pt] (axis cs:10000,2e-4) -- (axis cs:10000,3e-2);
+    \draw[densely dotted, gray!55, line width=0.5pt] (axis cs:15000,2e-4) -- (axis cs:15000,3e-2);
+    \node[font=\tiny, text=gray!75!black, anchor=north west, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:5150,2.3e-2) {LR step};
+    \node[font=\tiny, text=gray!75!black, anchor=north west, inner sep=1pt] at (axis cs:10150,2.3e-2) {LR step};
+    \node[font=\tiny, text=gray!75!black, anchor=north west, inner sep=1pt] at (axis cs:15150,2.3e-2) {LR step};
+
+    \addplot[cNN!85, line width=0.45pt] table[x=iter, y=loss] {plot_data/sm_fwd5_stepped_adam_loss_adam.dat};
+    \addlegendentry{Stepped LR (\texttt{fwd5}--\texttt{fwd6})}
+    \addplot[cPINN, line width=0.5pt] table[x=iter, y=loss] {plot_data/sm_fwd1_adam_only_loss_adam.dat};
+    \addlegendentry{Constant LR (\texttt{fwd1}--\texttt{fwd3})}
+
+    % fwd3 handoff marker
+    \draw[densely dashed, cIIR!90!black, thick] (axis cs:6000,2e-4) -- (axis cs:6000,5.0e-3);
+    \node[anchor=west, font=\scriptsize, text=cIIR!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt] at (axis cs:6200,3.2e-3) {\texttt{fwd3} $\to$ L-BFGS (6k)};
+
+    % Panel (b): L-BFGS phase (all 100..300 points, zoomed vertically so all 4 curves separate clearly)
+    \nextgroupplot[
+        title={(b) L-BFGS Refinement Phase (Zoomed Vertical Scale)},
+        xlabel={L-BFGS Iteration},
+        xmin=0, xmax=300,
+        xtick={0,50,100,150,200,250,300},
+        ymin=2e-4, ymax=4.5e-3,
+        ytick={2e-4,1e-3,3e-3},
+        yticklabels={$2\!\cdot\!10^{-4}$,$10^{-3}$,$3\!\cdot\!10^{-3}$},
+        legend columns=4,
+        legend style={at={(0.5,1.035)}, anchor=south, font=\tiny, column sep=5pt, cells={anchor=west}},
+    ]
+    \addplot[cRed, very thick, densely dotted] table[x=iter, y=loss] {plot_data/sm_fwd4_lbfgs_only_loss_lbfgs.dat};
+    \addlegendentry{\texttt{fwd4} (L-BFGS)}
+    \addplot[cPINN, very thick] table[x=iter, y=loss] {plot_data/sm_fwd3_partly_adam_lbfgs_loss_lbfgs.dat};
+    \addlegendentry{\texttt{fwd3} (6k+L-BFGS)}
+    \addplot[cIIR, very thick, densely dashed] table[x=iter, y=loss] {plot_data/sm_fwd2_adam_lbfgs_loss_lbfgs.dat};
+    \addlegendentry{\texttt{fwd2} (20k+L-BFGS)}
+    \addplot[cNN, very thick, dashdotted] table[x=iter, y=loss] {plot_data/sm_fwd6_stepped_adam_lbfgs_loss_lbfgs.dat};
+    \addlegendentry{\texttt{fwd6} (Step+L-BFGS)}
+
+    \node[anchor=west, font=\scriptsize, text=cRed!90!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] (f4n) at (axis cs:28,2.4e-3) {\texttt{fwd4}: starts at $4.75\!\cdot\!10^{-2}$ (iter~1)};
+    \draw[->, >=Latex, thin, cRed!85!black] (f4n.west) -- (axis cs:12,1.65e-3);
+\end{groupplot}
+\end{tikzpicture}

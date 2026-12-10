@@ -1,0 +1,57 @@
+% pgfplots: DC Motor Stage 1 (Constant-voltage forward PINN vs ode45, full 1000 pts)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 3,
+        vertical sep=0.52cm,
+        x descriptions at=edge bottom,
+    },
+    width=14.4cm,
+    height=3.4cm,
+    xmin=0, xmax=2,
+    xtick={0,0.4,0.8,1.2,1.6,2.0},
+    grid=major,
+]
+    % Current i(t)
+    \nextgroupplot[
+        ylabel={$i(t)$ [A]},
+        ymin=-0.3, ymax=6.4,
+        ytick={0,2,4,6},
+        legend columns=3,
+        legend style={at={(0.5,1.10)}, anchor=south, font=\scriptsize, column sep=8pt},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=iRef] {plot_data/dc_stage1.dat};
+    \addlegendentry{\texttt{ode45} reference}
+    \addplot[cPINN, very thick, densely dashed] table[x=t, y=iPINN] {plot_data/dc_stage1.dat};
+    \addlegendentry{Stage 1 PINN prediction}
+    \addplot[only marks, mark=o, mark size=1.35pt, cNN] table[x=t, y=iRef] {plot_data/dc_stage1_meas.dat};
+    \addlegendentry{Data points ($N_d = 50$)}
+    \node[anchor=south east, font=\scriptsize, draw=gray!30, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.5pt, inner sep=2pt]
+        at (rel axis cs:0.985,0.08) {$\mathrm{RMSE}_i = 4.49\cdot 10^{-4}\,[\mathrm{A}]$};
+
+    % Angular velocity omega(t)
+    \nextgroupplot[
+        ylabel={$\omega(t)$ [rad/s]},
+        ymin=-0.15, ymax=3.25,
+        ytick={0,1,2,3},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=wRef] {plot_data/dc_stage1.dat};
+    \addplot[cPINN, very thick, densely dashed] table[x=t, y=wPINN] {plot_data/dc_stage1.dat};
+    \addplot[only marks, mark=o, mark size=1.35pt, cNN] table[x=t, y=wRef] {plot_data/dc_stage1_meas.dat};
+    \node[anchor=south east, font=\scriptsize, draw=gray!30, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.5pt, inner sep=2pt]
+        at (rel axis cs:0.985,0.08) {$\mathrm{RMSE}_\omega = 1.96\cdot 10^{-3}\,[\mathrm{rad/s}]$};
+
+    % Angular position theta(t)
+    \nextgroupplot[
+        xlabel={Time $t$ [s]},
+        ylabel={$\theta(t)$ [rad]},
+        ymin=-0.25, ymax=5.35,
+        ytick={0,2,4},
+    ]
+    \addplot[cRef, very thick] table[x=t, y=thRef] {plot_data/dc_stage1.dat};
+    \addplot[cPINN, very thick, densely dashed] table[x=t, y=thPINN] {plot_data/dc_stage1.dat};
+    \addplot[only marks, mark=o, mark size=1.35pt, cNN] table[x=t, y=thRef] {plot_data/dc_stage1_meas.dat};
+    \node[anchor=south east, font=\scriptsize, draw=gray!30, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.5pt, inner sep=2pt]
+        at (rel axis cs:0.985,0.08) {$\mathrm{RMSE}_\theta = 7.10\cdot 10^{-4}\,[\mathrm{rad}]$};
+\end{groupplot}
+\end{tikzpicture}

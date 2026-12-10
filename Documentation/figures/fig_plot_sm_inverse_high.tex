@@ -1,0 +1,64 @@
+% pgfplots: Spring-Mass-Damper high-noise inverse lambda_phys sweep (inv2..inv5)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 2,
+        vertical sep=2.15cm,
+    },
+    width=14.4cm,
+    height=2.75cm,
+    scaled y ticks=false,
+    grid=major,
+]
+    % (a) Parameter estimates vs lambda_phys (legend cleanly OUTSIDE above title)
+    \nextgroupplot[
+        title={(a) Identified Parameters vs.\ Physics Loss Weight $\lambda_{\mathrm{phys}}$ ($\sigma = 0.020\,[\mathrm{m}]$)},
+        xlabel={$\lambda_{\mathrm{phys}}$ ($\lambda_{\mathrm{data}} = 1$)},
+        ylabel={Parameter Value},
+        xmin=2, xmax=53,
+        xtick={5,10,25,50},
+        ymin=0.10, ymax=1.05,
+        ytick={0.20,0.60,1.00},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend columns=4,
+        legend style={at={(0.5,1.0)}, anchor=south, yshift=0.96cm, font=\scriptsize, column sep=8pt},
+    ]
+    % Subtle vertical highlight at optimal lambda_phys = 10
+    \draw[cPINN!35, densely dotted, thick] (axis cs:10,0.10) -- (axis cs:10,1.05);
+
+    \addplot[cPINN, very thick, mark=*, mark size=2.6pt] table[x=lambdaPhys, y=cEst] {plot_data/sm_inv_high_sweep.dat};
+    \addlegendentry{Estimated $\hat{c}$ [Ns/m]}
+    \addplot[cPINN!70, thick, dashed] coordinates {(2,0.25) (53,0.25)};
+    \addlegendentry{True $c = 0.25$}
+    \addplot[cIIR, very thick, mark=square*, mark size=2.5pt] table[x=lambdaPhys, y=kEst] {plot_data/sm_inv_high_sweep.dat};
+    \addlegendentry{Estimated $\hat{k}$ [N/m]}
+    \addplot[cIIR!70, thick, densely dotted] coordinates {(2,0.90) (53,0.90)};
+    \addlegendentry{True $k = 0.90$}
+
+    % Clean callout in wide open whitespace
+    \node[font=\scriptsize, text=cPINN!90!black, fill=white, fill opacity=0.94, text opacity=1, draw=cPINN!35, rounded corners=1.5pt, inner sep=2pt] at (axis cs:10,0.56) {Best: $\lambda_{\mathrm{phys}}=10$};
+
+    % (b) Displacement trajectory comparison (full 1000 pts)
+    \nextgroupplot[
+        height=2.65cm,
+        title={(b) Displacement Fit: Balanced ($\lambda_{\mathrm{phys}} = 10$) vs.\ Large Weight ($\lambda_{\mathrm{phys}} = 50$)},
+        xlabel={Time $t$ [s]},
+        ylabel={$x(t)$ [m]},
+        xmin=0, xmax=30,
+        xtick={0,5,10,15,20,25,30},
+        ymin=-0.105, ymax=0.125,
+        ytick={-0.10,0.00,0.10},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+        legend columns=4,
+        legend style={at={(0.5,0.0)}, anchor=north, yshift=-1.05cm, font=\scriptsize, column sep=6pt},
+    ]
+    \addplot[only marks, mark=*, mark size=1.4pt, draw=cRef!60, fill=cRaw!55] table[x=tData, y=xData] {plot_data/sm_inv_high_meas.dat};
+    \addlegendentry{Noisy meas. ($\sigma = 0.02\,[\mathrm{m}]$)}
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=xRef] {plot_data/sm_inv_high_pred.dat};
+    \addlegendentry{\texttt{ode45} ref.}
+    \addplot[cPINN, very thick] table[x=t, y=inv3_high_noise_lp10] {plot_data/sm_inv_high_pred.dat};
+    \addlegendentry{PINN ($\lambda_{\mathrm{phys}}=10$)}
+    \addplot[cRed, thick] table[x=t, y=inv5_high_noise_lp50] {plot_data/sm_inv_high_pred.dat};
+    \addlegendentry{PINN ($\lambda_{\mathrm{phys}}=50$)}
+\end{groupplot}
+\end{tikzpicture}

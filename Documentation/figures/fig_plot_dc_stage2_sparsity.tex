@@ -1,0 +1,51 @@
+% pgfplots: DC Motor Stage 2 data sparsity study (Nd = 50 -> 1)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=2 by 1,
+        horizontal sep=2.0cm,
+    },
+    width=6.6cm,
+    height=5.3cm,
+    ymode=log,
+    xmin=0.65, xmax=6.60,
+    xtick={1,2,3,4,5,6},
+    xticklabels={50,25,13,5,3,1},
+    xlabel={Number of Training Data Points $N_d$},
+    grid=major,
+]
+    % (a) State RMSEs
+    \nextgroupplot[
+        title={(a) State Prediction RMSE},
+        ylabel={State RMSE},
+        ymin=8e-4, ymax=4e-1,
+        ytick={1e-3,1e-2,1e-1},
+        legend pos=north west,
+        legend style={font=\scriptsize, cells={anchor=west}},
+    ]
+    \addplot[cPINN, very thick, mark=*, mark size=2.2pt] table[x=idx, y=iRMSE] {plot_data/dc_stage2_sparsity.dat};
+    \addlegendentry{$i$ RMSE [A]}
+    \addplot[cNN, very thick, mark=square*, mark size=2.1pt] table[x=idx, y=wRMSE] {plot_data/dc_stage2_sparsity.dat};
+    \addlegendentry{$\omega$ RMSE [rad/s]}
+    \addplot[cIIR, very thick, mark=triangle*, mark size=2.4pt] table[x=idx, y=thRMSE] {plot_data/dc_stage2_sparsity.dat};
+    \addlegendentry{$\theta$ RMSE [rad]}
+
+    % (b) Relative parameter error
+    \nextgroupplot[
+        title={(b) Identified Parameter Relative Error},
+        ylabel={Relative Error [\%]},
+        ymin=4e-2, ymax=3.8e2,
+        ytick={1e-1,1e0,1e1,1e2},
+        legend pos=north west,
+        legend style={font=\scriptsize, cells={anchor=west}},
+    ]
+    \addplot[cRed, very thick, mark=*, mark size=2.3pt] table[x=idx, y=J_errPct] {plot_data/dc_stage2_sparsity.dat};
+    \addlegendentry{Inertia $J$ error [\%]}
+    \addplot[cPINN, very thick, mark=diamond*, mark size=2.6pt] table[x=idx, y=b_errPct] {plot_data/dc_stage2_sparsity.dat};
+    \addlegendentry{Friction $b$ error [\%]}
+    \draw[dashed, gray!65, thin] (axis cs:0.65,1) -- (axis cs:6.60,1)
+        node[pos=0.12, above, font=\scriptsize, text=gray!70!black] {$1\%$};
+    \node[font=\scriptsize, text=cRed!90!black, anchor=south, yshift=3pt, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:5.85,85.2) {$85.2\%$};
+    \node[font=\scriptsize, text=cPINN!90!black, anchor=south, yshift=4pt, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:5.95,4.83) {$4.83\%$};
+\end{groupplot}
+\end{tikzpicture}

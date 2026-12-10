@@ -1,0 +1,140 @@
+% TikZ schematic: Causal 12-step Tapped-Delay-Line (TDL) Delayed Observer PINN
+\begin{tikzpicture}[
+    >=Latex,
+    font=\footnotesize,
+    inblk/.style={
+        draw=cRef!55, line width=0.65pt, rounded corners=2.5pt,
+        minimum width=3.92cm, minimum height=0.72cm, align=center,
+        fill=white, inner xsep=5pt, inner ysep=3pt
+    },
+    groupbox/.style={
+        draw=cRef!45, line width=0.7pt, rounded corners=4pt,
+        fill=gray!6, inner sep=6.5pt
+    },
+    norm/.style={
+        draw=cGold!90!black, line width=0.85pt, rounded corners=3.5pt,
+        minimum width=1.82cm, minimum height=1.22cm, align=center,
+        fill=cGold!12, inner sep=4.5pt
+    },
+    mlp/.style={
+        draw=cPINN, line width=1.15pt, rounded corners=4pt,
+        minimum width=2.85cm, minimum height=1.62cm, align=center,
+        fill=cPINN!10, inner sep=5pt
+    },
+    outb/.style={
+        draw=cIIR!90!black, line width=0.8pt, rounded corners=3pt,
+        minimum width=3.24cm, minimum height=0.76cm, align=center,
+        fill=cIIR!10, inner xsep=5pt, inner ysep=3pt
+    },
+    outl/.style={
+        draw=cNN, line width=0.8pt, rounded corners=3pt,
+        minimum width=3.24cm, minimum height=0.76cm, align=center,
+        fill=cNN!10, inner xsep=5pt, inner ysep=3pt
+    },
+    lossitem/.style={
+        draw=cAccent!75, line width=0.65pt, rounded corners=2.5pt,
+        minimum width=3.24cm, minimum height=0.78cm, align=center,
+        fill=white, inner xsep=5pt, inner ysep=3pt
+    },
+    totloss/.style={
+        draw=cAccent!90!black, line width=0.9pt, rounded corners=3.5pt,
+        minimum width=3.12cm, minimum height=1.18cm, align=center,
+        fill=cAccent!12, inner xsep=5pt, inner ysep=4pt
+    },
+    trainbox/.style={
+        draw=cAccent!65, line width=0.75pt, dashed, rounded corners=4.5pt,
+        fill=cAccent!5, inner sep=6.5pt
+    },
+    leakbox/.style={
+        draw=cRed!55, line width=0.65pt, rounded corners=3.5pt,
+        fill=cRed!6, text=cRed!85!black, font=\scriptsize,
+        minimum width=4.38cm, align=center, inner xsep=5pt, inner ysep=4.5pt
+    },
+    flow/.style={->, line width=0.85pt, cRef},
+    tflow/.style={->, line width=0.8pt, dashed, cAccent!85!black},
+    uflow/.style={->, line width=0.9pt, dashed, cRed}
+]
+    % --- TOP ROW: ONLINE CAUSAL INFERENCE PATH ---
+    % 1. Input TDL channels (pixel-identical width & height, zero wrapping)
+    \node[inblk] (u) {\textbf{Voltage (13)}\\[-1pt]$u_a[k \dots k-12]$};
+    \node[inblk, below=0.20cm of u] (i) {\textbf{Past current (12)}\\[-1pt]$i_{\mathrm{meas}}[k-1 \dots k-12]$};
+    \node[inblk, below=0.20cm of i] (w) {\textbf{Past speed (12)}\\[-1pt]$\omega_{\mathrm{meas}}[k-1 \dots k-12]$};
+
+    \begin{scope}[on background layer]
+        \node[groupbox, fit=(u)(i)(w)] (inGrp) {};
+    \end{scope}
+    \node[above=3pt of inGrp.north, font=\scriptsize\bfseries, text=cRef!85] {Causal Input Window $\bm{z}[k]$ (37)};
+
+    % 2. Input scaling
+    \node[norm, right=0.66cm of inGrp.east] (sc) {\textbf{Scaling}\\[2pt]$\bm{z}[k] / \bm{s}_x$};
+
+    % 3. Observer MLP
+    \node[mlp, right=0.60cm of sc] (net) {\textbf{Observer MLP}\\[2pt]\texttt{37-16-16-16-3}\\[1pt]{\scriptsize ($\tanh$ hidden)}};
+
+    % 4. Outputs (symmetric around MLP midline, identical width to loss cards below)
+    \node[outb, right=1.18cm of net, yshift=0.49cm] (os) {\textbf{Filtered states}\\[-1pt]$\hat{i}[k],\,\hat{\omega}[k]$};
+    \node[outl, right=1.18cm of net, yshift=-0.49cm] (ol) {\textbf{Estimated load}\\[-1pt]$\hat{M}_L[k]$};
+
+    \begin{scope}[on background layer]
+        \node[groupbox, fill=gray!4, draw=cRef!35, fit=(os)(ol)] (outGrp) {};
+    \end{scope}
+    \node[above=3pt of outGrp.north, font=\scriptsize\bfseries, text=cRef!85] {Predictions at step $k$};
+
+    % --- BOTTOM ROW: OFFLINE TRAINING LOOP ---
+    % Total loss directly centered beneath Observer MLP
+    \node[totloss, below=1.55cm of net] (ltot)
+        {\textbf{Normalized Loss}\\[3pt]{\scriptsize $\lambda_{\mathrm{phys}}\mathcal{L}_{\mathrm{phys}} + \lambda_{\mathrm{data}}\mathcal{L}_{\mathrm{data}}$}};
+
+    % Physics & Data loss items directly centered beneath Outputs (exact same width!)
+    \coordinate (lossMid) at (outGrp.center |- ltot.center);
+    \node[lossitem, anchor=south] at ([yshift=0.11cm]lossMid) (lphys)
+        {\textbf{Physics} $\mathcal{L}_{\mathrm{phys}}$\\[-0.5pt]{\scriptsize midpoint ODE ($\tilde{r}_i, \tilde{r}_\omega$)}};
+    \node[lossitem, anchor=north] at ([yshift=-0.11cm]lossMid) (ldata)
+        {\textbf{Data} $\mathcal{L}_{\mathrm{data}}$\\[-0.5pt]{\scriptsize $(i,\omega)$ or $(i,\omega,\texttt{loadEq})$}};
+
+    \begin{scope}[on background layer]
+        \node[trainbox, fit=(ltot)(lphys)(ldata)] (trGrp) {};
+    \end{scope}
+    \node[below=3.5pt of trGrp.south, font=\scriptsize\bfseries, text=cAccent!85!black] {Training only (disabled during online inference)};
+
+    % Leakage prevention callout flush-aligned with Input Window width & trGrp bottom
+    \node[leakbox, anchor=south] (leak) at (inGrp.center |- trGrp.south)
+        {\textbf{No data leakage}\\[1.5pt]Excludes $i_{\mathrm{meas}}[k],\,\omega_{\mathrm{meas}}[k]$\\[0.5pt]Filters from past samples only};
+
+    % Clean upward indicator connecting leakage note to Input Window
+    \draw[->, line width=0.65pt, densely dotted, cRed!70] (leak.north) -- (inGrp.south);
+
+    % --- ARROWS ---
+    % Online forward path (solid)
+    \draw[flow] (inGrp.east) -- node[above=2pt, font=\scriptsize] {$\bm{z}[k]$} (sc.west);
+    \draw[flow] (sc.east) -- (net.west);
+
+    % Symmetric output split with junction dot
+    \coordinate (outSplit) at ($(net.east)!0.42!(outGrp.west)$);
+    \draw[line width=0.85pt, cRef] (net.east) -- (outSplit);
+    \fill[cRef] (outSplit) circle (1.3pt);
+    \draw[flow] (outSplit) |- (os.west);
+    \draw[flow] (outSplit) |- (ol.west);
+
+    % Clean outer right feedback bus from Outputs -> Physics & Data Loss
+    \coordinate (busX) at ([xshift=0.58cm]trGrp.east);
+    \draw[line width=0.8pt, dashed, cAccent!85!black] (outGrp.east) -- (outGrp.east -| busX)
+        -- (ldata.east -| busX);
+    \fill[cAccent!85!black] (lphys.east -| busX) circle (1.3pt);
+    \draw[tflow] (lphys.east -| busX) -- (lphys.east);
+    \draw[tflow] (ldata.east -| busX) -- (ldata.east);
+    \node[fill=white, rounded corners=1.5pt, inner sep=2pt, font=\scriptsize, text=cAccent!85!black, align=center]
+        at ($(outGrp.east -| busX)!0.46!(lphys.east -| busX)$) {$\hat{i},\,\hat{\omega},$\\[2pt]$\hat{M}_L$};
+
+    % Merge Physics & Data Loss -> Total Loss with junction dot
+    \coordinate (mergeX) at ($(ltot.east)!0.50!(lphys.west)$);
+    \draw[line width=0.8pt, dashed, cAccent!85!black]
+        (lphys.west) -- (lphys.west -| mergeX) -- (ldata.west -| mergeX) -- (ldata.west);
+    \fill[cAccent!85!black] (ltot.east -| mergeX) circle (1.3pt);
+    \draw[tflow] (ltot.east -| mergeX) -- (ltot.east);
+
+    % Adam weight update straight up into Observer MLP
+    \draw[uflow] (ltot.north) -- (net.south);
+    \node[left=3.5pt, font=\scriptsize\bfseries, text=cRed!85!black]
+        at ($(trGrp.north -| net.south)!0.50!(net.south)$) {Adam update};
+\end{tikzpicture}

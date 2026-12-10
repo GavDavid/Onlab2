@@ -1,0 +1,59 @@
+% pgfplots: Delayed Observer Scenario 1 (Nominal sigma=0.01, unseen test profile, all 1001 pts)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 3,
+        vertical sep=0.84cm,
+        x descriptions at=edge bottom,
+    },
+    width=14.4cm,
+    height=3.05cm,
+    xmin=0, xmax=10,
+    xtick={0,2,4,6,8,10},
+    ymin=-0.13, ymax=0.22,
+    ytick={-0.10,0,0.10,0.20},
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    grid=major,
+    title style={font=\footnotesize\bfseries, yshift=0pt},
+    ylabel={$M_L(t)$ [Nm]},
+]
+    % (a) Raw analytical equation vs PINN
+    \nextgroupplot[
+        title={(a) Raw Equation vs.\ Delayed Observer PINN},
+        legend columns=3,
+        legend style={at={(0.5,1.0)}, anchor=south, yshift=0.72cm, font=\scriptsize, column sep=8pt},
+    ]
+    \addplot[cRaw, thin] table[x=t, y=loadRaw] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{Raw \texttt{loadEq}}
+    \addlegendimage{cIIR, thick}
+    \addlegendentry{IIR ($\tau_f = 0.03\,[\mathrm{s}]$)}
+    \addlegendimage{cNN, thick}
+    \addlegendentry{Standard NN}
+    \addplot[cPINN, semithick] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{Delayed Observer PINN}
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addlegendentry{True $M_L(t)$}
+
+    % (b) IIR filtered equation vs PINN
+    \nextgroupplot[
+        title={(b) First Order IIR Filter ($\tau_f = 0.03\,[\mathrm{s}]$) vs.\ PINN},
+        ymin=-0.06, ymax=0.175,
+        ytick={-0.05,0.05,0.15},
+    ]
+    \addplot[cIIR, thick] table[x=t, y=loadIIR] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addplot[cPINN, semithick] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen1_nominal.dat};
+
+    % (c) Data-only NN vs PINN
+    \nextgroupplot[
+        title={(c) Standard NN vs.\ PINN (no load labels)},
+        xlabel={Time $t$ [s]},
+        ymin=-0.06, ymax=0.175,
+        ytick={-0.05,0.05,0.15},
+    ]
+    \addplot[cNN, thick] table[x=t, y=loadNN] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addplot[cPINN, semithick] table[x=t, y=loadPINN] {plot_data/dc_tdl_scen1_nominal.dat};
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=loadRef] {plot_data/dc_tdl_scen1_nominal.dat};
+\end{groupplot}
+\end{tikzpicture}

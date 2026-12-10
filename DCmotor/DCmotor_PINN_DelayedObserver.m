@@ -8,7 +8,7 @@ rng(42);
 odeRef = load("DCmotor_ODE45_reference_DelayedObserver.mat");
 dt = odeRef.t(2) - odeRef.t(1);
 
-noiseLevel = 0.01;
+noiseLevel = 0.0;
 iMeas = odeRef.y(:, 1)' + noiseLevel * randn(size(odeRef.y(:, 1)'));
 omegaMeas = odeRef.y(:, 2)' + noiseLevel * randn(size(odeRef.y(:, 2)'));
 U = odeRef.U';
@@ -46,7 +46,7 @@ layers = [
 net = dlnetwork(layers);
 
 % lambda values
-lambdaPhysics = 1;
+lambdaPhysics = 5;
 lambdaData = 20;
 
 % Adam optimizer parameters
@@ -141,12 +141,15 @@ eqTest = @(t, y) [(U_test(t) - odeRef.R*y(1) - odeRef.Ke*y(2))/odeRef.L;
                   (odeRef.Kt*y(1) - odeRef.b*y(2) - load_torque_test(t))/odeRef.J;
                   y(2)];
 
-[tTest, yTest] = ode45(eqTest, odeRef.t, [0; 0; 0]);
+tTestGrid = (0:dt:10)';
+[tTest, yTest] = ode45(eqTest, tTestGrid, [0; 0; 0]);
 UTest = U_test(tTest)';
 loadTest = load_torque_test(tTest);
 
-iMeasTest = yTest(:, 1)' + noiseLevel * randn(size(yTest(:, 1)'));
-omegaMeasTest = yTest(:, 2)' + noiseLevel * randn(size(yTest(:, 2)'));
+noiseLevelTest = 0.01;
+
+iMeasTest = yTest(:, 1)' + noiseLevelTest * randn(size(yTest(:, 1)'));
+omegaMeasTest = yTest(:, 2)' + noiseLevelTest * randn(size(yTest(:, 2)'));
 
 xInputTest = [
     UTest(1:end);
@@ -171,7 +174,7 @@ rmseTest = sqrt(mean((yPINNTest(:, 1:2) - yTest(:, 1:2)).^2, 1));
 rmseLoadTorqTest = sqrt(mean((yPINNTest(:, 3) - loadTest).^2, 1));
 rmseLoadEqTest = sqrt(mean((loadEqTest - loadTest).^2, 1));
 
-fprintf('\n--- TESZT (nem látott terhelésprofil) ---\n');
+fprintf('\n--- TESZT (nem látott terhelésprofil | train noise = %.4f, test noise = %.4f) ---\n', noiseLevel, noiseLevelTest);
 fprintf('RMSE áram (Teszt):                %.6g A\n', rmseTest(1));
 fprintf('RMSE szögsebesség (Teszt):        %.6g rad/s\n', rmseTest(2));
 fprintf('RMSE terhelés (PINN - Teszt):     %.6g Nm\n', rmseLoadTorqTest);

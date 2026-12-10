@@ -1,0 +1,67 @@
+% pgfplots: Nonlinear friction nominal scenario (nonlin1_nominal, full 1001 pts)
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=1 by 3,
+        vertical sep=0.86cm,
+        x descriptions at=edge bottom,
+    },
+    width=14.4cm,
+    height=2.92cm,
+    xmin=0, xmax=10,
+    xtick={0,2,4,6,8,10},
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    grid=major,
+    title style={font=\footnotesize\bfseries, yshift=0pt},
+    ylabel={$M_L(t)$ [Nm]},
+]
+    % (a) Raw (b_lin) vs Dual-PINN
+    \nextgroupplot[
+        title={(a) Raw Equation ($b_{\mathrm{lin}}$) vs.\ Dual PINN},
+        ymin=-0.135, ymax=0.24,
+        ytick={-0.10,0,0.10,0.20},
+        legend columns=3,
+        legend style={at={(0.5,1.0)}, anchor=south, yshift=0.72cm, font=\scriptsize, column sep=8pt},
+    ]
+    \addplot[cRaw, thin] table[x=t, y=loadRaw] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addlegendentry{Raw ($b_{\mathrm{lin}}$)}
+    \addlegendimage{cIIR, thick}
+    \addlegendentry{IIR ($b_{\mathrm{lin}}, \tau_f=0.03\,[\mathrm{s}]$)}
+    \addlegendimage{cNN, thick}
+    \addlegendentry{Standard NN ($b_{\mathrm{lin}}$)}
+    \addplot[cPINN, semithick] table[x=t, y=loadPINN] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addlegendentry{Dual PINN}
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=loadRef] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addlegendentry{True $M_L(t)$}
+    \draw[dotted, cAccent, thick] (axis cs:3,-0.135) -- (axis cs:3,0.24);
+    \node[anchor=west, font=\scriptsize, text=cAccent!85!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt] at (axis cs:3.08,0.205) {$u_a: 4\to 11\,[\mathrm{V}]$};
+    \draw[dotted, cAccent, thick] (axis cs:7,-0.135) -- (axis cs:7,0.24);
+    \node[anchor=west, font=\scriptsize, text=cAccent!85!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt] at (axis cs:7.08,0.205) {$u_a: 11\to 5\,[\mathrm{V}]$};
+
+    % (b) IIR (b_lin) vs Dual-Network PINN
+    \nextgroupplot[
+        title={(b) IIR Filter ($b_{\mathrm{lin}}$) vs.\ Dual PINN},
+        ymin=-0.08, ymax=0.17,
+        ytick={-0.05,0.05,0.15},
+    ]
+    \addplot[cIIR, thick] table[x=t, y=loadIIR] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addplot[cPINN, semithick] table[x=t, y=loadPINN] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=loadRef] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \draw[dotted, cAccent, thick] (axis cs:3,-0.08) -- (axis cs:3,0.17);
+    \draw[dotted, cAccent, thick] (axis cs:7,-0.08) -- (axis cs:7,0.17);
+
+    % (c) Data-only NN (b_lin) vs Dual-Network PINN
+    \nextgroupplot[
+        title={(c) Standard NN ($b_{\mathrm{lin}}$) vs.\ Dual PINN},
+        xlabel={Time $t$ [s]},
+        ymin=-0.08, ymax=0.21,
+        ytick={0,0.10,0.20},
+    ]
+    \addplot[cNN, thick] table[x=t, y=loadNN] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addplot[cPINN, semithick] table[x=t, y=loadPINN] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \addplot[cRef, very thick, densely dashed] table[x=t, y=loadRef] {plot_data/dc_nonlin1_nominal_ts.dat};
+    \draw[dotted, cAccent, thick] (axis cs:3,-0.08) -- (axis cs:3,0.21);
+    \draw[dotted, cAccent, thick] (axis cs:7,-0.08) -- (axis cs:7,0.21);
+\end{groupplot}
+\end{tikzpicture}
