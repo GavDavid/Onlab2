@@ -1,15 +1,15 @@
 [0] Config.pm:329> INFO - This is Biber 2.22
-[1] Config.pm:332> INFO - Logfile is 'GavallerDavid_ES02RO_ProjectLaboratory2.blg'
-[260] biber-MSWIN64:342> INFO - === 
-[430] Biber.pm:421> INFO - Reading 'GavallerDavid_ES02RO_ProjectLaboratory2.bcf'
-[517] Biber.pm:1002> INFO - Found 12 citekeys in bib section 0
-[527] Biber.pm:4487> INFO - Processing section 0
-[564] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
-[652] bibtex.pm:1713> INFO - LaTeX decoding ...
-[708] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[842] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[842] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[842] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[842] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[885] bbl.pm:676> INFO - Writing 'GavallerDavid_ES02RO_ProjectLaboratory2.bbl' with encoding 'UTF-8'
-[892] bbl.pm:779> INFO - Output to GavallerDavid_ES02RO_ProjectLaboratory2.bbl
+[0] Config.pm:332> INFO - Logfile is 'GavallerDavid_ES02RO_ProjectLaboratory2.blg'
+[116] biber-MSWIN64:342> INFO - === 
+[151] Biber.pm:421> INFO - Reading 'GavallerDavid_ES02RO_ProjectLaboratory2.bcf'
+[256] Biber.pm:1002> INFO - Found 20 citekeys in bib section 0
+[266] Biber.pm:4487> INFO - Processing section 0
+[276] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
+[329] bibtex.pm:1713> INFO - LaTeX decoding ...
+[347] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[495] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[495] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[495] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[495] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[508] bbl.pm:676> INFO - Writing 'GavallerDavid_ES02RO_ProjectLaboratory2.bbl' with encoding 'UTF-8'
+[518] bbl.pm:779> INFO - Output to GavallerDavid_ES02RO_ProjectLaboratory2.bbl

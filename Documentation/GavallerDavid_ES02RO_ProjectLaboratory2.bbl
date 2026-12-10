@@ -37,12 +37,12 @@
            given={J.\bibnamedelimi Nathan},
            giveni={J\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
       }
-      \strng{namehash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{namehash}{0fad786a7579967c867ca8b4b61f167c}
       \strng{fullhash}{ac3fbd0caea38dae790ba92384778f55}
       \strng{fullhashraw}{ac3fbd0caea38dae790ba92384778f55}
       \strng{bibnamehash}{ac3fbd0caea38dae790ba92384778f55}
       \strng{authorbibnamehash}{ac3fbd0caea38dae790ba92384778f55}
-      \strng{authornamehash}{ac3fbd0caea38dae790ba92384778f55}
+      \strng{authornamehash}{0fad786a7579967c867ca8b4b61f167c}
       \strng{authorfullhash}{ac3fbd0caea38dae790ba92384778f55}
       \strng{authorfullhashraw}{ac3fbd0caea38dae790ba92384778f55}
       \field{sortinit}{1}
@@ -60,45 +60,43 @@
       \verb 10.1073/pnas.1517384113
       \endverb
     \endentry
-    \entry{Raissi2017a}{misc}{}{}
-      \name{author}{3}{}{%
-        {{hash=95a17c39168b9e6b8812f207b4e036c1}{%
-           family={Raissi},
-           familyi={R\bibinitperiod},
-           given={Maziar},
-           giveni={M\bibinitperiod}}}%
-        {{hash=197d71332633e07aa578718628fdc405}{%
-           family={Perdikaris},
-           familyi={P\bibinitperiod},
-           given={Paris},
-           giveni={P\bibinitperiod}}}%
-        {{hash=bfaf154b1f300f885a75adce4c6b773e}{%
-           family={Karniadakis},
-           familyi={K\bibinitperiod},
-           given={George\bibnamedelima Em},
-           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+    \entry{Savitzky1964}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=862022f8b60e1e458eeea912c2aebb64}{%
+           family={Savitzky},
+           familyi={S\bibinitperiod},
+           given={Abraham},
+           giveni={A\bibinitperiod}}}%
+        {{hash=df692f035afc974d1e8cce4539414a42}{%
+           family={Golay},
+           familyi={G\bibinitperiod},
+           given={Marcel\bibnamedelimb J.\bibnamedelimi E.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
       }
-      \strng{namehash}{767366a7d0fdde767496da8385111e76}
-      \strng{fullhash}{767366a7d0fdde767496da8385111e76}
-      \strng{fullhashraw}{767366a7d0fdde767496da8385111e76}
-      \strng{bibnamehash}{767366a7d0fdde767496da8385111e76}
-      \strng{authorbibnamehash}{767366a7d0fdde767496da8385111e76}
-      \strng{authornamehash}{767366a7d0fdde767496da8385111e76}
-      \strng{authorfullhash}{767366a7d0fdde767496da8385111e76}
-      \strng{authorfullhashraw}{767366a7d0fdde767496da8385111e76}
-      \field{extraname}{1}
+      \strng{namehash}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{fullhash}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{fullhashraw}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{bibnamehash}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{authorbibnamehash}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{authornamehash}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{authorfullhash}{ee11a85cc2ceb499b4ff721ccbf18112}
+      \strng{authorfullhashraw}{ee11a85cc2ceb499b4ff721ccbf18112}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{eprinttype}{arXiv}
-      \field{title}{Physics Informed Deep Learning (Part~{I}): Data-driven Solutions of Nonlinear Partial Differential Equations}
-      \field{year}{2017}
-      \verb{eprint}
-      \verb 1711.10561
+      \field{journaltitle}{Analytical Chemistry}
+      \field{number}{8}
+      \field{title}{Smoothing and differentiation of data by simplified least squares procedures}
+      \field{volume}{36}
+      \field{year}{1964}
+      \field{pages}{1627\bibrangedash 1639}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1021/ac60214a047
       \endverb
     \endentry
-    \entry{Raissi2017b}{misc}{}{}
+    \entry{Raissi2019}{article}{}{}
       \name{author}{3}{}{%
         {{hash=95a17c39168b9e6b8812f207b4e036c1}{%
            family={Raissi},
@@ -116,24 +114,26 @@
            given={George\bibnamedelima Em},
            giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
       }
-      \strng{namehash}{767366a7d0fdde767496da8385111e76}
+      \strng{namehash}{d313186ef90b9962b2cc1c7bc257c3f7}
       \strng{fullhash}{767366a7d0fdde767496da8385111e76}
       \strng{fullhashraw}{767366a7d0fdde767496da8385111e76}
       \strng{bibnamehash}{767366a7d0fdde767496da8385111e76}
       \strng{authorbibnamehash}{767366a7d0fdde767496da8385111e76}
-      \strng{authornamehash}{767366a7d0fdde767496da8385111e76}
+      \strng{authornamehash}{d313186ef90b9962b2cc1c7bc257c3f7}
       \strng{authorfullhash}{767366a7d0fdde767496da8385111e76}
       \strng{authorfullhashraw}{767366a7d0fdde767496da8385111e76}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{eprinttype}{arXiv}
-      \field{title}{Physics Informed Deep Learning (Part~{II}): Data-driven Discovery of Nonlinear Partial Differential Equations}
-      \field{year}{2017}
-      \verb{eprint}
-      \verb 1711.10566
+      \field{journaltitle}{Journal of Computational Physics}
+      \field{title}{Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations}
+      \field{volume}{378}
+      \field{year}{2019}
+      \field{pages}{686\bibrangedash 707}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.jcp.2018.10.045
       \endverb
     \endentry
     \entry{Baydin2018}{article}{}{}
@@ -162,18 +162,18 @@
       \strng{namehash}{bfbdc06e4e25607841b80edbc413a6e9}
       \strng{fullhash}{3d3b8d9e8f5e7399612be926ae9e83b3}
       \strng{fullhashraw}{3d3b8d9e8f5e7399612be926ae9e83b3}
-      \strng{bibnamehash}{bfbdc06e4e25607841b80edbc413a6e9}
-      \strng{authorbibnamehash}{bfbdc06e4e25607841b80edbc413a6e9}
+      \strng{bibnamehash}{3d3b8d9e8f5e7399612be926ae9e83b3}
+      \strng{authorbibnamehash}{3d3b8d9e8f5e7399612be926ae9e83b3}
       \strng{authornamehash}{bfbdc06e4e25607841b80edbc413a6e9}
       \strng{authorfullhash}{3d3b8d9e8f5e7399612be926ae9e83b3}
       \strng{authorfullhashraw}{3d3b8d9e8f5e7399612be926ae9e83b3}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Machine Learning Research}
       \field{number}{153}
-      \field{title}{Automatic differentiation in machine learning: a survey}
+      \field{title}{Automatic differentiation in machine learning: A survey}
       \field{volume}{18}
       \field{year}{2018}
       \field{pages}{1\bibrangedash 43}
@@ -185,29 +185,103 @@
       \verb https://jmlr.org/papers/v18/17-468.html
       \endverb
     \endentry
+    \entry{MathWorksDLGradient}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f7e77d254db6886d60f16d8cc7d84ee7}{%
+           family={{The MathWorks, Inc.}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Deep Learning Toolbox Documentation}%
+      }
+      \strng{namehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{bibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorbibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authornamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \field{extraname}{1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Compute gradients for custom training loops using automatic differentiation (\texttt{dlgradient})}
+      \field{urlday}{10}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.mathworks.com/help/deeplearning/ref/dlgradient.html
+      \endverb
+      \verb{url}
+      \verb https://www.mathworks.com/help/deeplearning/ref/dlgradient.html
+      \endverb
+    \endentry
+    \entry{Shampine1997}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=c8b5a14f103e1bd1a2704330fdf5ec11}{%
+           family={Shampine},
+           familyi={S\bibinitperiod},
+           given={Lawrence\bibnamedelima F.},
+           giveni={L\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=7d8c71e159fcb577cf7e86fee867e13a}{%
+           family={Reichelt},
+           familyi={R\bibinitperiod},
+           given={Mark\bibnamedelima W.},
+           giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{fullhash}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{fullhashraw}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{bibnamehash}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{authorbibnamehash}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{authornamehash}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{authorfullhash}{b432f0940afdecbbf0c3b71b47026d4b}
+      \strng{authorfullhashraw}{b432f0940afdecbbf0c3b71b47026d4b}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{SIAM Journal on Scientific Computing}
+      \field{number}{1}
+      \field{title}{The {MATLAB} {ODE} suite}
+      \field{volume}{18}
+      \field{year}{1997}
+      \field{pages}{1\bibrangedash 22}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1137/S1064827594276424
+      \endverb
+    \endentry
     \entry{MathWorksODE45}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
-           family={{MathWorks}},
-           familyi={M\bibinitperiod}}}%
+        {{hash=f7e77d254db6886d60f16d8cc7d84ee7}{%
+           family={{The MathWorks, Inc.}},
+           familyi={T\bibinitperiod}}}%
       }
       \list{organization}{1}{%
         {MATLAB Documentation}%
       }
-      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \field{extraname}{1}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \strng{namehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{bibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorbibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authornamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Solve nonstiff differential equations --- medium order method (\texttt{ode45})}
+      \field{urlday}{10}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.mathworks.com/help/matlab/ref/ode45.html
       \endverb
@@ -215,7 +289,7 @@
       \verb https://www.mathworks.com/help/matlab/ref/ode45.html
       \endverb
     \endentry
-    \entry{Wang2020}{misc}{}{}
+    \entry{Wang2021}{article}{}{}
       \name{author}{3}{}{%
         {{hash=15db674b3efc6848f40514aa0034717a}{%
            family={Wang},
@@ -233,23 +307,27 @@
            given={Paris},
            giveni={P\bibinitperiod}}}%
       }
-      \strng{namehash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{namehash}{ef1ca3afbde4b19c973486cc8a12bc89}
       \strng{fullhash}{cd1083c1f65115a089ff8588b82928cf}
       \strng{fullhashraw}{cd1083c1f65115a089ff8588b82928cf}
       \strng{bibnamehash}{cd1083c1f65115a089ff8588b82928cf}
       \strng{authorbibnamehash}{cd1083c1f65115a089ff8588b82928cf}
-      \strng{authornamehash}{cd1083c1f65115a089ff8588b82928cf}
+      \strng{authornamehash}{ef1ca3afbde4b19c973486cc8a12bc89}
       \strng{authorfullhash}{cd1083c1f65115a089ff8588b82928cf}
       \strng{authorfullhashraw}{cd1083c1f65115a089ff8588b82928cf}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{eprinttype}{arXiv}
-      \field{title}{Understanding and mitigating gradient pathologies in physics-informed neural networks}
-      \field{year}{2020}
-      \verb{eprint}
-      \verb 2001.04536
+      \field{journaltitle}{SIAM Journal on Scientific Computing}
+      \field{number}{5}
+      \field{title}{Understanding and mitigating gradient flow pathologies in physics-informed neural networks}
+      \field{volume}{43}
+      \field{year}{2021}
+      \field{pages}{A3055\bibrangedash A3081}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1137/20M1318043
       \endverb
     \endentry
     \entry{Kingma2015}{inproceedings}{}{}
@@ -265,6 +343,21 @@
            given={Jimmy},
            giveni={J\bibinitperiod}}}%
       }
+      \name{editor}{2}{}{%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=6a1aa6b7eab12b931ca7c7e3f927231d}{%
+           family={LeCun},
+           familyi={L\bibinitperiod},
+           given={Yann},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {San Diego, CA, USA}%
+      }
       \strng{namehash}{a09df9f123146b8e2c7f1134c9496932}
       \strng{fullhash}{a09df9f123146b8e2c7f1134c9496932}
       \strng{fullhashraw}{a09df9f123146b8e2c7f1134c9496932}
@@ -273,49 +366,142 @@
       \strng{authornamehash}{a09df9f123146b8e2c7f1134c9496932}
       \strng{authorfullhash}{a09df9f123146b8e2c7f1134c9496932}
       \strng{authorfullhashraw}{a09df9f123146b8e2c7f1134c9496932}
+      \strng{editorbibnamehash}{afe3c75951d1843ce2846d6c16647f41}
+      \strng{editornamehash}{afe3c75951d1843ce2846d6c16647f41}
+      \strng{editorfullhash}{afe3c75951d1843ce2846d6c16647f41}
+      \strng{editorfullhashraw}{afe3c75951d1843ce2846d6c16647f41}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 3rd International Conference on Learning Representations (ICLR)}
-      \field{eprinttype}{arXiv}
+      \field{day}{7}
+      \field{endday}{9}
+      \field{endmonth}{5}
+      \field{endyear}{2015}
+      \field{month}{5}
       \field{title}{Adam: A method for stochastic optimization}
       \field{year}{2015}
-      \verb{eprint}
-      \verb 1412.6980
-      \endverb
+      \field{enddateera}{ce}
+      \field{dateera}{ce}
     \endentry
-    \entry{MathWorksLBFGS}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
-           family={{MathWorks}},
-           familyi={M\bibinitperiod}}}%
+    \entry{LiuNocedal1989}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=3773c3d5aaf3636d59b5d646468683ae}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Dong\bibnamedelima C.},
+           giveni={D\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=88a342d927bf795b0d92af8a5613da31}{%
+           family={Nocedal},
+           familyi={N\bibinitperiod},
+           given={Jorge},
+           giveni={J\bibinitperiod}}}%
       }
-      \list{organization}{1}{%
-        {Deep Learning Toolbox Documentation}%
-      }
-      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \field{extraname}{2}
+      \strng{namehash}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{fullhash}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{fullhashraw}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{bibnamehash}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{authorbibnamehash}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{authornamehash}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{authorfullhash}{016da99314d2fb9b907bb0a91cc52ecd}
+      \strng{authorfullhashraw}{016da99314d2fb9b907bb0a91cc52ecd}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Update parameters using {L-BFGS} (\texttt{lbfgsupdate})}
-      \verb{urlraw}
-      \verb https://www.mathworks.com/help/nnet/ref/lbfgsupdate.html
-      \endverb
-      \verb{url}
-      \verb https://www.mathworks.com/help/nnet/ref/lbfgsupdate.html
+      \field{journaltitle}{Mathematical Programming}
+      \field{number}{3}
+      \field{title}{On the limited memory {BFGS} method for large scale optimization}
+      \field{volume}{45}
+      \field{year}{1989}
+      \field{pages}{503\bibrangedash 528}
+      \range{pages}{26}
+      \verb{doi}
+      \verb 10.1007/BF01589116
       \endverb
     \endentry
-    \entry{Antonelo2021}{misc}{}{}
+    \entry{MathWorksLBFGS}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f7e77d254db6886d60f16d8cc7d84ee7}{%
+           family={{The MathWorks, Inc.}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Deep Learning Toolbox Documentation}%
+      }
+      \strng{namehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{bibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorbibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authornamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Update learnable parameters using {L-BFGS} (\texttt{lbfgsupdate})}
+      \field{urlday}{10}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.mathworks.com/help/deeplearning/ref/lbfgsupdate.html
+      \endverb
+      \verb{url}
+      \verb https://www.mathworks.com/help/deeplearning/ref/lbfgsupdate.html
+      \endverb
+    \endentry
+    \entry{Lu2021}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=6f6f1357e5a7fb658e3e9c999886ce83}{%
+           family={Lu},
+           familyi={L\bibinitperiod},
+           given={Lu},
+           giveni={L\bibinitperiod}}}%
+        {{hash=1428f666f3f6f857d3ebcd69597b7b29}{%
+           family={Meng},
+           familyi={M\bibinitperiod},
+           given={Xuhui},
+           giveni={X\bibinitperiod}}}%
+        {{hash=4b932ac8e0209cf315dc740bb2a82a6e}{%
+           family={Mao},
+           familyi={M\bibinitperiod},
+           given={Zhiping},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=bfaf154b1f300f885a75adce4c6b773e}{%
+           family={Karniadakis},
+           familyi={K\bibinitperiod},
+           given={George\bibnamedelima Em},
+           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{fdebff66447a2ecc33abe80490823209}
+      \strng{fullhash}{36662ab8224c904e894be0536b790b44}
+      \strng{fullhashraw}{36662ab8224c904e894be0536b790b44}
+      \strng{bibnamehash}{36662ab8224c904e894be0536b790b44}
+      \strng{authorbibnamehash}{36662ab8224c904e894be0536b790b44}
+      \strng{authornamehash}{fdebff66447a2ecc33abe80490823209}
+      \strng{authorfullhash}{36662ab8224c904e894be0536b790b44}
+      \strng{authorfullhashraw}{36662ab8224c904e894be0536b790b44}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{SIAM Review}
+      \field{number}{1}
+      \field{title}{{DeepXDE}: A deep learning library for solving differential equations}
+      \field{volume}{63}
+      \field{year}{2021}
+      \field{pages}{208\bibrangedash 228}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.1137/19M1274067
+      \endverb
+    \endentry
+    \entry{Antonelo2024}{article}{}{}
       \name{author}{6}{}{%
         {{hash=e51410ca6e56a389176b1c8bac9a42ef}{%
            family={Antonelo},
@@ -353,8 +539,8 @@
       \strng{namehash}{f10e9b67390d5e6e539c59eae0ad8012}
       \strng{fullhash}{095a1f98be0ebb228a766e123b987e06}
       \strng{fullhashraw}{095a1f98be0ebb228a766e123b987e06}
-      \strng{bibnamehash}{f10e9b67390d5e6e539c59eae0ad8012}
-      \strng{authorbibnamehash}{f10e9b67390d5e6e539c59eae0ad8012}
+      \strng{bibnamehash}{095a1f98be0ebb228a766e123b987e06}
+      \strng{authorbibnamehash}{095a1f98be0ebb228a766e123b987e06}
       \strng{authornamehash}{f10e9b67390d5e6e539c59eae0ad8012}
       \strng{authorfullhash}{095a1f98be0ebb228a766e123b987e06}
       \strng{authorfullhashraw}{095a1f98be0ebb228a766e123b987e06}
@@ -362,11 +548,13 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{eprinttype}{arXiv}
+      \field{eid}{127419}
+      \field{journaltitle}{Neurocomputing}
       \field{title}{Physics-informed neural nets for control of dynamical systems}
-      \field{year}{2021}
-      \verb{eprint}
-      \verb 2104.02556
+      \field{volume}{579}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1016/j.neucom.2024.127419
       \endverb
     \endentry
     \entry{Hagan2014}{book}{}{}
@@ -392,11 +580,14 @@
            given={Orlando},
            giveni={O\bibinitperiod}}}%
       }
+      \list{publisher}{1}{%
+        {Martin Hagan}%
+      }
       \strng{namehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
       \strng{fullhash}{b0540692e9f8bd0fec2fb9a35645a5b6}
       \strng{fullhashraw}{b0540692e9f8bd0fec2fb9a35645a5b6}
-      \strng{bibnamehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
-      \strng{authorbibnamehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
+      \strng{bibnamehash}{b0540692e9f8bd0fec2fb9a35645a5b6}
+      \strng{authorbibnamehash}{b0540692e9f8bd0fec2fb9a35645a5b6}
       \strng{authornamehash}{aaefa19183fe0d5f9db72bc3c7fd96f6}
       \strng{authorfullhash}{b0540692e9f8bd0fec2fb9a35645a5b6}
       \strng{authorfullhashraw}{b0540692e9f8bd0fec2fb9a35645a5b6}
@@ -405,14 +596,9 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{2}
+      \field{isbn}{978-0-9717321-1-7}
       \field{title}{Neural Network Design}
       \field{year}{2014}
-      \verb{urlraw}
-      \verb https://people.vts.su.ac.rs/~pmiki/AI/NNDesign.pdf
-      \endverb
-      \verb{url}
-      \verb https://people.vts.su.ac.rs/~pmiki/AI/NNDesign.pdf
-      \endverb
     \endentry
     \entry{Sami2021}{article}{}{}
       \name{author}{4}{}{%
@@ -440,13 +626,13 @@
       \strng{namehash}{689026bdd64e69f53c31f9b63e9f2721}
       \strng{fullhash}{068c86a446457e025bdf3d005e30b71b}
       \strng{fullhashraw}{068c86a446457e025bdf3d005e30b71b}
-      \strng{bibnamehash}{689026bdd64e69f53c31f9b63e9f2721}
-      \strng{authorbibnamehash}{689026bdd64e69f53c31f9b63e9f2721}
+      \strng{bibnamehash}{068c86a446457e025bdf3d005e30b71b}
+      \strng{authorbibnamehash}{068c86a446457e025bdf3d005e30b71b}
       \strng{authornamehash}{689026bdd64e69f53c31f9b63e9f2721}
       \strng{authorfullhash}{068c86a446457e025bdf3d005e30b71b}
       \strng{authorfullhashraw}{068c86a446457e025bdf3d005e30b71b}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{International Journal of Power Electronics and Drive Systems}
@@ -460,34 +646,191 @@
       \verb 10.11591/ijpeds.v12.i2.pp703-714
       \endverb
     \endentry
+    \entry{Xu2012}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=15cd85f01e4b0aeebe5122454d075216}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Zongben},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=82b5c9866de84f491282687a5e37f4a5}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Xiangyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b9a2ee194534ae7b9ba2a261204c33d4}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Fengmin},
+           giveni={F\bibinitperiod}}}%
+        {{hash=1cab3e44ee4df0da299bc415b219433d}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Hai},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{b4566ac7cf2e4f643320a6e8cd731b4a}
+      \strng{fullhash}{931c31373e6bd39a6ee4eea6d567e152}
+      \strng{fullhashraw}{931c31373e6bd39a6ee4eea6d567e152}
+      \strng{bibnamehash}{931c31373e6bd39a6ee4eea6d567e152}
+      \strng{authorbibnamehash}{931c31373e6bd39a6ee4eea6d567e152}
+      \strng{authornamehash}{b4566ac7cf2e4f643320a6e8cd731b4a}
+      \strng{authorfullhash}{931c31373e6bd39a6ee4eea6d567e152}
+      \strng{authorfullhashraw}{931c31373e6bd39a6ee4eea6d567e152}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Neural Networks and Learning Systems}
+      \field{number}{7}
+      \field{title}{{$L_{1/2}$} regularization: A thresholding representation theory and a fast solver}
+      \field{volume}{23}
+      \field{year}{2012}
+      \field{pages}{1013\bibrangedash 1027}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1109/TNNLS.2012.2197412
+      \endverb
+    \endentry
+    \entry{Armstrong1994}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3d0de129768bad10bee090e414dcd590}{%
+           family={Armstrong-Hélouvry},
+           familyi={A\bibinithyphendelim H\bibinitperiod},
+           given={Brian},
+           giveni={B\bibinitperiod}}}%
+        {{hash=f4bcc560f8d4f65756b09a6ff15ce2c1}{%
+           family={Dupont},
+           familyi={D\bibinitperiod},
+           given={Pierre},
+           giveni={P\bibinitperiod}}}%
+        {{hash=ded272f17cf5c40abd8d133ccc6f902e}{%
+           family={{Canudas de Wit}},
+           familyi={C\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{5970f8e1acac416fe0d20084c70b4edf}
+      \strng{fullhash}{4961e9912025c4c948f7ee717dcee245}
+      \strng{fullhashraw}{4961e9912025c4c948f7ee717dcee245}
+      \strng{bibnamehash}{4961e9912025c4c948f7ee717dcee245}
+      \strng{authorbibnamehash}{4961e9912025c4c948f7ee717dcee245}
+      \strng{authornamehash}{5970f8e1acac416fe0d20084c70b4edf}
+      \strng{authorfullhash}{4961e9912025c4c948f7ee717dcee245}
+      \strng{authorfullhashraw}{4961e9912025c4c948f7ee717dcee245}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Automatica}
+      \field{number}{7}
+      \field{title}{A survey of models, analysis tools and compensation methods for the control of machines with friction}
+      \field{volume}{30}
+      \field{year}{1994}
+      \field{pages}{1083\bibrangedash 1138}
+      \range{pages}{56}
+      \verb{doi}
+      \verb 10.1016/0005-1098(94)90209-7
+      \endverb
+    \endentry
     \entry{MathWorksFriction}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
-           family={{MathWorks}},
-           familyi={M\bibinitperiod}}}%
+        {{hash=f7e77d254db6886d60f16d8cc7d84ee7}{%
+           family={{The MathWorks, Inc.}},
+           familyi={T\bibinitperiod}}}%
       }
       \list{organization}{1}{%
         {Simscape Documentation}%
       }
-      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \field{extraname}{3}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \strng{namehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{fullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{bibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorbibnamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authornamehash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhash}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \strng{authorfullhashraw}{f7e77d254db6886d60f16d8cc7d84ee7}
+      \field{extraname}{4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Rotational Friction}
+      \field{title}{{Rotational Friction}}
+      \field{urlday}{10}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.mathworks.com/help/simscape/ref/rotationalfriction.html
       \endverb
       \verb{url}
       \verb https://www.mathworks.com/help/simscape/ref/rotationalfriction.html
+      \endverb
+    \endentry
+    \entry{LiuMeidani2023}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=35181f781fca05a86cba5d8bbdde5e00}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Tong},
+           giveni={T\bibinitperiod}}}%
+        {{hash=ae5471bc977c2d34fd49a1304cb9b6af}{%
+           family={Meidani},
+           familyi={M\bibinitperiod},
+           given={Hadi},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{09f5781da948562d450058cc4891c92d}
+      \strng{fullhash}{09f5781da948562d450058cc4891c92d}
+      \strng{fullhashraw}{09f5781da948562d450058cc4891c92d}
+      \strng{bibnamehash}{09f5781da948562d450058cc4891c92d}
+      \strng{authorbibnamehash}{09f5781da948562d450058cc4891c92d}
+      \strng{authornamehash}{09f5781da948562d450058cc4891c92d}
+      \strng{authorfullhash}{09f5781da948562d450058cc4891c92d}
+      \strng{authorfullhashraw}{09f5781da948562d450058cc4891c92d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{04023079}
+      \field{journaltitle}{Journal of Engineering Mechanics}
+      \field{number}{10}
+      \field{title}{Physics-informed neural networks for system identification of structural systems with a multiphysics damping model}
+      \field{volume}{149}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1061/JENMDT.EMENG-7060
+      \endverb
+    \endentry
+    \entry{Kalman1960}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=8f999e2ff0e4fbffc192cf659be520b8}{%
+           family={Kálmán},
+           familyi={K\bibinitperiod},
+           given={Rudolf\bibnamedelima E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{fullhash}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{fullhashraw}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{bibnamehash}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{authorbibnamehash}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{authornamehash}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{authorfullhash}{8f999e2ff0e4fbffc192cf659be520b8}
+      \strng{authorfullhashraw}{8f999e2ff0e4fbffc192cf659be520b8}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Basic Engineering}
+      \field{number}{1}
+      \field{title}{A new approach to linear filtering and prediction problems}
+      \field{volume}{82}
+      \field{year}{1960}
+      \field{pages}{35\bibrangedash 45}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1115/1.3662552
       \endverb
     \endentry
   \enddatalist

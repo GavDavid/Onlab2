@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.12.1)  5 DEC 2026 23:09
+This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.12.1)  10 DEC 2026 21:56
  system commands enabled.
 **GavallerDavid_ES02RO_ProjectLaboratory2.tex
 (./GavallerDavid_ES02RO_ProjectLaboratory2.tex
@@ -797,7 +797,7 @@ Package biblatex Info: ... file 'blx-dm.def' found.
 File: blx-dm.def 2026/08/13 v3.22 biblatex datamodel (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
-Package biblatex Info: ... file 'numeric.dbx' not found.
+Package biblatex Info: ... file 'ieee.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 \c@afterword=\count404
@@ -911,6 +911,17 @@ File: biblatex.def 2026/08/13 v3.22 biblatex compatibility (PK/MW)
 \biburllcskip=\muskip22
 \c@smartand=\count480
 )
+Package biblatex Info: Trying to load bibliography style 'ieee'...
+Package biblatex Info: ... file 'ieee.bbx' found.
+
+(C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/biblatex-ieee/ieee.bbx
+File: ieee.bbx 2026-11-04 v1.4g biblatex bibliography style
+Package biblatex Info: Trying to load bibliography style 'numeric-comp'...
+Package biblatex Info: ... file 'numeric-comp.bbx' found.
+
+(C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/numeric-co
+mp.bbx
+File: numeric-comp.bbx 2026/08/13 v3.22 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
 
@@ -925,25 +936,29 @@ bx
 File: standard.bbx 2026/08/13 v3.22 biblatex bibliography style (PK/MW)
 \c@bbx:relatedcount=\count481
 \c@bbx:relatedtotal=\count482
-))
-Package biblatex Info: Trying to load citation style 'numeric'...
-Package biblatex Info: ... file 'numeric.cbx' found.
+))))
+Package biblatex Info: Trying to load citation style 'ieee'...
+Package biblatex Info: ... file 'ieee.cbx' found.
 
-(C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/cbx/numeric.cb
-x
-File: numeric.cbx 2026/08/13 v3.22 biblatex citation style (PK/MW)
+(C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/biblatex-ieee/ieee.cbx
+File: ieee.cbx 2026-11-04 v1.4g biblatex citation style
+Package biblatex Info: Trying to load citation style 'numeric-verb'...
+Package biblatex Info: ... file 'numeric-verb.cbx' found.
+
+(C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/cbx/numeric-ve
+rb.cbx
+File: numeric-verb.cbx 2026/08/13 v3.22 biblatex citation style (PK/MW)
 Package biblatex Info: Redefining '\cite'.
 Package biblatex Info: Redefining '\parencite'.
 Package biblatex Info: Redefining '\footcite'.
 Package biblatex Info: Redefining '\footcitetext'.
 Package biblatex Info: Redefining '\smartcite'.
-Package biblatex Info: Redefining '\supercite'.
 Package biblatex Info: Redefining '\textcite'.
-Package biblatex Info: Redefining '\textcites'.
-Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\supercite'.
 Package biblatex Info: Redefining '\parencites'.
 Package biblatex Info: Redefining '\smartcites'.
-)
+Package biblatex Info: Redefining '\textcites'.
+))
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
 
@@ -1464,7 +1479,7 @@ with kernel methods
 z/libraries/tikzexternalshared.code.tex))
 \openout4 = GavallerDavid_ES02RO_ProjectLaboratory2.auxlock
 
-Package hyperref Info: Option `colorlinks' set `true' on input line 104.
+Package hyperref Info: Option `colorlinks' set `true' on input line 105.
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
@@ -1473,26 +1488,26 @@ Package csquotes Info: Redefining alias 'default' -> 'english'.
 (./GavallerDavid_ES02RO_ProjectLaboratory2.aux)
 \openout1 = GavallerDavid_ES02RO_ProjectLaboratory2.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 139.
-LaTeX Font Info:    ... okay on input line 139.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 140.
+LaTeX Font Info:    ... okay on input line 140.
 
 Package fontspec Info: 
 (fontspec)             Adjusting the maths setup (use [no-math] to avoid
@@ -1500,64 +1515,64 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup9
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 139.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 139.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 139.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 139.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 139.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 139.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 139.
-LaTeX Font Info:    Redeclaring math accent \check on input line 139.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 139.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 139.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 139.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 139.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 139.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 140.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 140.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 140.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 140.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 140.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 140.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 140.
+LaTeX Font Info:    Redeclaring math accent \check on input line 140.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 140.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 140.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 140.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 140.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 140.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 139.
+(Font)              `operators' in the math version `normal' on input line 140.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 139.
+(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 140.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 139.
+(Font)              `operators' in the math version `bold' on input line 140.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 139.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 140.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 139.
+(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 139.
+(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 139.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 139.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 139.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 140.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 139.
+(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 139.
+(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 139.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 140.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 139.
-LaTeX Info: Redefining \microtypecontext on input line 139.
-Package microtype Info: Applying patch `item' on input line 139.
-Package microtype Info: Applying patch `toc' on input line 139.
-Package microtype Info: Applying patch `eqnum' on input line 139.
-Package microtype Info: Applying patch `footnote' on input line 139.
-Package microtype Info: Applying patch `verbatim' on input line 139.
-LaTeX Info: Redefining \microtypesetup on input line 139.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 140.
+LaTeX Info: Redefining \microtypecontext on input line 140.
+Package microtype Info: Applying patch `item' on input line 140.
+Package microtype Info: Applying patch `toc' on input line 140.
+Package microtype Info: Applying patch `eqnum' on input line 140.
+Package microtype Info: Applying patch `footnote' on input line 140.
+Package microtype Info: Applying patch `verbatim' on input line 140.
+LaTeX Info: Redefining \microtypesetup on input line 140.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1580,7 +1595,7 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 139.
+or `english'. on input line 140.
 
 (C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
@@ -1610,7 +1625,7 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 139.
+Package hyperref Info: Link coloring ON on input line 140.
  (./GavallerDavid_ES02RO_ProjectLaboratory2.out)
 (./GavallerDavid_ES02RO_ProjectLaboratory2.out)
 \@outlinefile=\write5
@@ -1668,8 +1683,8 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'GavallerDavid_ES02RO_ProjectLaboratory2.bbl' f
 ound.
  (./GavallerDavid_ES02RO_ProjectLaboratory2.bbl)
-Package biblatex Info: Reference section=0 on input line 139.
-Package biblatex Info: Reference segment=0 on input line 139.
+Package biblatex Info: Reference section=0 on input line 140.
+Package biblatex Info: Reference segment=0 on input line 140.
 
 Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
@@ -1678,20 +1693,20 @@ Package babel Info: Main language set to 'english'.
 <viklogo.jpeg, id=122, 72.27pt x 72.0291pt>
 File: viklogo.jpeg Graphic file (type jpg)
 <use viklogo.jpeg>
-Package luatex.def Info: viklogo.jpeg  used on input line 147.
+Package luatex.def Info: viklogo.jpeg  used on input line 148.
 (luatex.def)             Requested size: 143.40324pt x 142.93344pt.
 [1
 
 {C:/Users/gaval/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./viklogo.jpeg
 >]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 168
+LaTeX Font Info:    Trying to load font information for U+msa on input line 169
 .
  (C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 168
+LaTeX Font Info:    Trying to load font information for U+msb on input line 169
 .
 
 (C:/Users/gaval/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
@@ -1724,7 +1739,7 @@ up-to-date. ======
 up-to-date. ======
 ) [7<./figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure1.pdf>]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 321.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 322.
 
 (./figures/fig_plot_sm_forward_loss.tex
 ===== Image 'figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure2' is 
@@ -1775,10 +1790,10 @@ up-to-date. ======
  up-to-date. ======
 ) [17]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 623.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 624.
  [18<./figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure12.pdf>]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 672.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 673.
  [19] (./figures/fig_plot_tdl_scen1.tex
 ===== Image 'figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure13' is
  up-to-date. ======
@@ -1800,7 +1815,7 @@ allerDavid_ES02RO_ProjectLaboratory2-figure16.pdf>]
  up-to-date. ======
 ) [22<./figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure17.pdf>]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 787.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 788.
 
 (./figures/fig_schema_dual_friction.tex
 ===== Image 'figures/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure18' is
@@ -1822,7 +1837,7 @@ LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <14.4> not available
 res/cache/GavallerDavid_ES02RO_ProjectLaboratory2-figure21.pdf>] [27
 
 ] [28]
-[29] (./GavallerDavid_ES02RO_ProjectLaboratory2.aux)
+[29] [30] (./GavallerDavid_ES02RO_ProjectLaboratory2.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-08-10>
@@ -1837,58 +1852,56 @@ y2.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 54289 strings out of 475635
- 125081,2848258 words of node,token memory allocated
+ 54396 strings out of 475635
+ 125165,2848258 words of node,token memory allocated
  924 words of node memory still in use:
    7 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 6 kern, 1 penalty, 4 sub_mlist
 , 3 glyph, 89 attribute, 77 glue_spec, 45 attribute_list, 2 write nodes
-   avail lists: 1:2,2:2503,3:425,4:235,5:612,6:107,7:8764,8:78,9:1168,10:17,11:4
+   avail lists: 1:2,2:2514,3:578,4:239,5:615,6:127,7:8775,8:78,9:1168,10:17,11:4
 81
- 75655 multiletter control sequences out of 65536+600000
- 123 fonts using 9877095 bytes
- 92i,17n,91p,1361b,1996s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
-italic.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/l
-m/lmromancaps10-regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/
-opentype/public/lm/lmroman5-regular.otf><c:/users/gaval/appdata/local/programs/m
-iktex/fonts/opentype/public/lm/lmmono8-regular.otf><c:/users/gaval/appdata/local
-/programs/miktex/fonts/opentype/public/lm/lmroman6-regular.otf><c:/users/gaval/a
-ppdata/local/programs/miktex/fonts/opentype/public/lm/lmroman8-bold.otf><c:/user
-s/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman7-regular.
-otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmrom
-andemi10-regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentyp
-e/public/lm/lmmonolt10-bold.otf><c:/users/gaval/appdata/local/programs/miktex/fo
-nts/opentype/public/lm/lmmono10-regular.otf><c:/users/gaval/appdata/local/progra
-ms/miktex/fonts/opentype/public/lm/lmroman12-italic.otf><c:/users/gaval/appdata/
-local/programs/miktex/fonts/opentype/public/lm/lmmono12-regular.otf><c:/users/ga
-val/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman8-regular.otf>
-<c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10
--bold.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm
-/lmroman10-regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opent
-ype/public/lm/lmroman12-regular.otf><c:/users/gaval/appdata/local/programs/mikte
-x/fonts/opentype/public/lm/lmroman12-bold.otf><C:/Users/gaval/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/gaval/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/gaval/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/
-gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C
-:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6
-.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
-m/cmmi7.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
-fonts/cm/cmmi8.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/amsfonts/cm/cmmib10.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmr10.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/gaval/AppData/Local/Programs
-/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/gaval/AppData/Local/Pr
-ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/gaval/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/gaval/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ga
-val/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/U
-sers/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pf
-b>
-Output written on GavallerDavid_ES02RO_ProjectLaboratory2.pdf (30 pages, 391840
-8 bytes).
+ 75738 multiletter control sequences out of 65536+600000
+ 122 fonts using 9751007 bytes
+ 92i,17n,91p,1406b,2020s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmromanca
+ps10-regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/pu
+blic/lm/lmroman5-regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts
+/opentype/public/lm/lmmono8-regular.otf><c:/users/gaval/appdata/local/programs/m
+iktex/fonts/opentype/public/lm/lmroman6-regular.otf><c:/users/gaval/appdata/loca
+l/programs/miktex/fonts/opentype/public/lm/lmroman8-bold.otf><c:/users/gaval/app
+data/local/programs/miktex/fonts/opentype/public/lm/lmroman7-regular.otf><c:/use
+rs/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmromandemi10-re
+gular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm
+/lmmonolt10-bold.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentyp
+e/public/lm/lmmono10-regular.otf><c:/users/gaval/appdata/local/programs/miktex/f
+onts/opentype/public/lm/lmroman12-italic.otf><c:/users/gaval/appdata/local/progr
+ams/miktex/fonts/opentype/public/lm/lmmono12-regular.otf><c:/users/gaval/appdata
+/local/programs/miktex/fonts/opentype/public/lm/lmroman8-regular.otf><c:/users/g
+aval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10-bold.otf><
+c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10-
+regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/opentype/public/
+lm/lmroman12-regular.otf><c:/users/gaval/appdata/local/programs/miktex/fonts/ope
+ntype/public/lm/lmroman12-bold.otf><C:/Users/gaval/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/gaval/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/gaval/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/gaval/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/gav
+al/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Us
+ers/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb
+><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+mi8.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
+s/cm/cmmib10.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmr10.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/amsfonts/cm/cmr12.pfb><C:/Users/gaval/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/gaval/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/gaval/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/gaval/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/gaval/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/gaval/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on GavallerDavid_ES02RO_ProjectLaboratory2.pdf (31 pages, 392459
+7 bytes).
 
-PDF statistics: 2205 PDF objects out of 2487 (max. 8388607)
- 154 named destinations out of 1000 (max. 1048576)
+PDF statistics: 2235 PDF objects out of 2487 (max. 8388607)
+ 163 named destinations out of 1000 (max. 1048576)
  248 words of extra memory for PDF output out of 10000 (max. 100000000)
 

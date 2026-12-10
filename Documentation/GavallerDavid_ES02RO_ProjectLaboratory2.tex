@@ -34,8 +34,9 @@
 \usepackage[left=2.1cm,right=2.1cm,top=2.2cm,bottom=2.3cm]{geometry}
 
 % Bibliography (biblatex + biber)
-\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \addbibresource{references.bib}
+\DeclareFieldFormat[article]{pages}{\ifnumerals{#1}{\mkpageprefix[bookpagination]{#1}}{\bibstring{pages}\ppspace#1}}
 
 % TikZ & pgfplots (native vector graphics, zero downsampling)
 \usepackage{shellesc}
@@ -180,11 +181,11 @@ First, a linear spring mass damper system was tested to compare the Adam and L-B
 
 Physical models built from basic laws such as Newton's laws and Kirchhoff's circuit equations are easy to interpret, because every parameter has a clear physical meaning. However, real systems often differ from simple ideal models because of unknown mechanical parameters, unmeasured external loads, sensor noise, or nonlinear friction.
 
-In Project Laboratory~1, Sparse Identification of Nonlinear Dynamics (SINDy)~\cite{SINDy2016} was tested on a linear spring mass damper system and a falling ball with nonlinear drag. One main experience from that work was how sensitive numerical differentiation is to noise. Estimating velocity and acceleration from noisy position data with \texttt{diff} amplified the noise strongly. Because of this, Savitzky--Golay smoothing, central differences (\texttt{gradient}), SVD checks for linearly dependent library terms, and regularization were needed before SINDy could find the equations.
+In Project Laboratory~1, Sparse Identification of Nonlinear Dynamics (SINDy)~\cite{SINDy2016} was tested on a linear spring mass damper system and a falling ball with nonlinear drag. One main experience from that work was how sensitive numerical differentiation is to noise. Estimating velocity and acceleration from noisy position data with \texttt{diff} amplified the noise strongly. Because of this, Savitzky--Golay smoothing~\cite{Savitzky1964}, central differences (\texttt{gradient}), SVD checks for linearly dependent library terms, and regularization were needed before SINDy could find the equations.
 
-Physics-Informed Neural Networks (PINNs)~\cite{Raissi2017a,Raissi2017b} give another way to combine measurements and physical equations without differentiating the noisy data directly. A neural network predicts the system states, and the governing ordinary differential equations (ODEs) are added to the training loss using automatic differentiation~\cite{Baydin2018} or finite differences. In this way, the physical equations help filter out noise and make it possible to estimate unmeasured quantities such as load torque.
+Physics-Informed Neural Networks (PINNs)~\cite{Raissi2019} give another way to combine measurements and physical equations without differentiating the noisy data directly. A neural network predicts the system states, and the governing ordinary differential equations (ODEs) are added to the training loss using automatic differentiation~\cite{Baydin2018} or finite differences. In this way, the physical equations help filter out noise and make it possible to estimate unmeasured quantities such as load torque.
 
-All models and tests in this project were implemented in MATLAB using the Deep Learning Toolbox (\texttt{dlnetwork}, \texttt{dlarray}, \texttt{dlfeval}, \texttt{dlgradient}) and compared against \texttt{ode45} simulations~\cite{MathWorksODE45} with fixed random seeds. The report follows the four main stages completed during the semester:
+All models and tests in this project were implemented in MATLAB using the Deep Learning Toolbox (\texttt{dlnetwork}, \texttt{dlarray}, \texttt{dlfeval}, \texttt{dlgradient})~\cite{MathWorksDLGradient} and compared against \texttt{ode45} simulations~\cite{Shampine1997,MathWorksODE45} with fixed random seeds. The report follows the four main stages completed during the semester:
 \begin{enumerate}
     \item \textbf{Spring mass damper system (Section~\ref{sec:spring-mass}):} Testing forward prediction with six Adam and L-BFGS setups, and estimating $c$ and $k$ with low and high noise using different $\lambda_{\mathrm{phys}}$ weights.
     \item \textbf{Basic DC motor PINNs (Section~\ref{sec:dcmotor-basic}):} Four stages on a brushed DC motor with time as input: step response with constant voltage, estimating $J$ and $b$ with fewer data points, stepped voltage input, and estimating an unknown load torque.
@@ -202,7 +203,7 @@ All models and tests in this project were implemented in MATLAB using the Deep L
 In this section, the theoretical background of the methods used in this project is briefly reviewed.
 
 \subsection{Physics-Informed Neural Networks}
-In a normal neural network, training only tries to fit the network output to measured data. A Physics-Informed Neural Network (PINN)~\cite{Raissi2017a} goes one step further by also including the known differential equations of the system in the loss function.
+In a normal neural network, training only tries to fit the network output to measured data. A Physics-Informed Neural Network (PINN)~\cite{Raissi2019} goes one step further by also including the known differential equations of the system in the loss function.
 
 A dynamical system can be written as an ordinary differential equation (ODE), for example in first order state space form
 \begin{equation}
@@ -231,12 +232,12 @@ Here:
 \end{itemize}
 The exact equations for each term are written out for the spring mass damper system in Section~\ref{sec:spring-mass} and for the DC motor in Sections~\ref{sec:dcmotor-basic}--\ref{sec:nonlin-friction}.
 
-If all physical parameters of the ODE are known and fixed, the PINN solves a \emph{forward problem} (predicting the system states)~\cite{Raissi2017a}. If some physical parameters are unknown and updated during training alongside the network weights, the PINN solves an \emph{inverse problem} (parameter identification)~\cite{Raissi2017b}.
+If all physical parameters of the ODE are known and fixed, the PINN solves a \emph{forward problem} (predicting the system states). If some physical parameters are unknown and updated during training alongside the network weights, the PINN solves an \emph{inverse problem} (parameter identification)~\cite{Raissi2019}.
 
 \subsection{Automatic Differentiation and Network Architecture}
 To compute the residual $\bm{r}(t)$, we need time derivatives of the network output. Finite differences on noisy data amplify high frequency noise, and symbolic differentiation becomes too complicated for multilayer networks. Reverse mode automatic differentiation (AD) applies the chain rule directly to the network operations and gives exact numerical derivatives~\cite{Baydin2018}.
 
-In MATLAB, AD is computed with \texttt{dlgradient} on \texttt{dlarray} variables inside a loss function called through \texttt{dlfeval}. For second order ODEs like the spring mass damper equation, $\ddot{\hat{x}}$ is found by calling \texttt{dlgradient} twice with \texttt{EnableHigherDerivatives=true}. Because ReLU has a zero second derivative ($\frac{\mathrm{d}^2}{\mathrm{d}z^2}\max(0,z) = 0$) and a jump in its first derivative, smooth activation functions are needed. For this reason, every hidden layer in this project uses $\tanh$. Figure~\ref{fig:pinn-architecture} shows the basic continuous time PINN workflow.
+In MATLAB, AD is computed with \texttt{dlgradient} on \texttt{dlarray} variables inside a loss function called through \texttt{dlfeval}~\cite{MathWorksDLGradient}. For second order ODEs like the spring mass damper equation, $\ddot{\hat{x}}$ is found by calling \texttt{dlgradient} twice with \texttt{EnableHigherDerivatives=true}. Because ReLU has a zero second derivative ($\frac{\mathrm{d}^2}{\mathrm{d}z^2}\max(0,z) = 0$ for $z \neq 0$) and a jump in its first derivative, smooth activation functions are needed. For this reason, every hidden layer in this project uses $\tanh$~\cite{Raissi2019}. Figure~\ref{fig:pinn-architecture} shows the basic continuous time PINN workflow.
 
 \begin{figure}[htbp]
     \centering
@@ -246,19 +247,19 @@ In MATLAB, AD is computed with \texttt{dlgradient} on \texttt{dlarray} variables
 \end{figure}
 
 \subsection{Optimizers and Loss Balancing}
-Minimizing Equation~\eqref{eq:general-loss} is harder than normal supervised training because the physics residual, initial condition, and data loss have different units and numerical sizes~\cite{Wang2020}. Two optimizers were used in this project:
+Minimizing Equation~\eqref{eq:general-loss} is harder than normal supervised training because the physics residual, initial condition, and data loss have different units and numerical sizes~\cite{Wang2021}. Two optimizers were used in this project:
 \begin{itemize}
     \item \textbf{Adam}~\cite{Kingma2015} uses moving averages of past gradients to adjust the step size for each weight. It works reliably from random starting weights, but it often slows down near the minimum.
-    \item \textbf{L-BFGS}~\cite{MathWorksLBFGS} is a quasi Newton method (with history size 20 in MATLAB's \texttt{lbfgsState}) that uses approximate curvature to converge faster near a minimum, but it often gets stuck in a poor solution if started directly from random weights.
+    \item \textbf{L-BFGS}~\cite{LiuNocedal1989,MathWorksLBFGS} is a quasi Newton method (using \texttt{lbfgsupdate} with history size 20 in MATLAB's \texttt{lbfgsState}) that uses approximate curvature to converge faster near a minimum, but it often gets stuck in a poor solution if started directly from random weights.
 \end{itemize}
-Because of this, starting with Adam (with a constant or stepped learning rate) and then continuing with L-BFGS is a common strategy for continuous time PINNs. Loss scaling also matters~\cite{Wang2020}: if one residual has much larger numerical values than another (for example, voltage squared in $[\mathrm{V}^2]$ versus torque squared in $[(\mathrm{Nm})^2]$), the optimizer mainly focuses on the larger term. This can be managed by tuning $(\lambda_{\mathrm{phys}}, \lambda_{\mathrm{data}})$ or by normalizing each residual by its physical scale, as done in Sections~\ref{sec:delayed-observer} and~\ref{sec:nonlin-friction}.
+Because of this, starting with Adam (with a constant or stepped learning rate) and then continuing with L-BFGS is a common strategy for continuous time PINNs~\cite{Lu2021}. Loss scaling also matters~\cite{Wang2021}: if one residual has much larger numerical values than another (for example, voltage squared in $[\mathrm{V}^2]$ versus torque squared in $[(\mathrm{Nm})^2]$), the optimizer mainly focuses on the larger term. This can be managed by tuning $(\lambda_{\mathrm{phys}}, \lambda_{\mathrm{data}})$ or by normalizing each residual by its physical scale, as done in Sections~\ref{sec:delayed-observer} and~\ref{sec:nonlin-friction}.
 
 \subsection{Time Input PINNs vs.\ Window Observers}
-In the second half of the project, the model changes from a time input PINN to a causal observer. A network that takes time $t$ as input only learns one trajectory for one fixed input $\bm{u}(t)$ and load history~\cite{Antonelo2021}. It works well for offline fitting and parameter identification, but it cannot be used on new input profiles without retraining.
+In the second half of the project, the model changes from a time input PINN to a causal observer. A network that takes time $t$ as input only learns one trajectory for one fixed input $\bm{u}(t)$ and load history~\cite{Antonelo2024}. It works well for offline fitting and parameter identification, but it cannot be used on new input profiles without retraining.
 
 To make an observer that works on unseen profiles, scalar time $t$ is replaced by a tapped delay line (TDL)~\cite{Hagan2014} containing recent voltage values and past sensor measurements. Because time $t$ is no longer an input to the network, \texttt{dlgradient} time derivatives cannot be used. Instead, midpoint finite differences between the network predictions at consecutive time steps are used during training. After training, the network takes these recent inputs and outputs the filtered states and estimated load torque in a single forward pass.
 
-Throughout this report, the reference solutions are generated with MATLAB's \texttt{ode45} solver~\cite{MathWorksODE45}, and prediction accuracy is measured using the root mean square error (RMSE):
+Throughout this report, the reference solutions are generated with MATLAB's \texttt{ode45} solver~\cite{Shampine1997,MathWorksODE45}, and prediction accuracy is measured using the root mean square error (RMSE):
 \begin{equation}
     \mathrm{RMSE}_y = \sqrt{\frac{1}{N}\sum_{j=1}^{N} \left(\hat{y}_j - y_j\right)^2}.
     \label{eq:rmse}
@@ -335,7 +336,7 @@ Table~\ref{tab:sm-forward} lists the training time, final loss, and displacement
 
 The results in Table~\ref{tab:sm-forward} and Figure~\ref{fig:sm-forward-loss} show how the physics loss and optimizer choice affect the fit under $\sigma = 0.02\,[\mathrm{m}]$ noise. Running L-BFGS alone from random weights (\texttt{fwd4}) is the fastest at $60.2\,[\mathrm{s}]$, but it stops early at a higher loss and gives the highest displacement RMSE. On the other hand, running 6,000 Adam iterations and then switching to 200 L-BFGS steps (\texttt{fwd3}) reaches the lowest displacement RMSE of $8.13 \cdot 10^{-3}\,[\mathrm{m}]$, almost $2.5\times$ smaller than $\sigma$, in $452.6\,[\mathrm{s}]$, which is faster than running 20,000 Adam iterations alone.
 
-It is also interesting that a lower training loss does not always give a lower true error. Comparing \texttt{fwd3} and \texttt{fwd6} in Figure~\ref{fig:sm-forward-pred} shows this clearly. The stepped Adam + L-BFGS run (\texttt{fwd6}) takes more than twice as long at $968.6\,[\mathrm{s}]$ and reaches the lowest total loss of $2.47 \cdot 10^{-4}$, which is well below the expected noise variance $\sigma^2 = 4 \cdot 10^{-4}$ of the 50 noisy samples. Because $\lambda_{\mathrm{phys}} = \lambda_{\mathrm{data}} = 1$, pushing the loss below the noise level makes \texttt{fwd6} pull toward random noisy points, for example around $t = 1\,[\mathrm{s}]$, $t = 3\,[\mathrm{s}]$, and the false bump near $t = 20\,[\mathrm{s}]$. Even though \texttt{fwd6} follows the middle peaks at $12$--$17\,[\mathrm{s}]$ better than \texttt{fwd3}, its overfitting to the noisy points raises the overall RMSE to $9.55 \cdot 10^{-3}\,[\mathrm{m}]$. Stopping Adam earlier in \texttt{fwd3} keeps the loss close to the noise level, acts like early stopping against the noise, and gives a smoother fit in half the training time. From this result, it would be useful to apply early stopping based on a separate validation set, so training stops automatically before the network starts fitting the measurement noise.
+It is also interesting that a lower training loss does not always give a lower true error. Comparing \texttt{fwd3} and \texttt{fwd6} in Figure~\ref{fig:sm-forward-pred} shows this clearly. The stepped Adam + L-BFGS run (\texttt{fwd6}) takes more than twice as long at $968.6\,[\mathrm{s}]$ and reaches the lowest total loss of $2.47 \cdot 10^{-4}$, which is well below the expected noise variance $\sigma^2 = 4 \cdot 10^{-4}$ of the 50 noisy samples. Because $\lambda_{\mathrm{phys}} = \lambda_{\mathrm{data}} = 1$, pushing the loss below the noise level makes \texttt{fwd6} pull toward random noisy points, for example around $t = 1\,[\mathrm{s}]$, $t = 3\,[\mathrm{s}]$, and the false bump near $t = 20\,[\mathrm{s}]$. Even though \texttt{fwd6} follows the middle peaks at $12$--$17\,[\mathrm{s}]$ better than \texttt{fwd3}, its overfitting to the noisy points raises the overall RMSE to $9.55 \cdot 10^{-3}\,[\mathrm{m}]$. Stopping Adam earlier in \texttt{fwd3} keeps the loss close to the noise level, acts like early stopping against the noise, and gives a smoother fit in half the training time. From this result, it would be useful to apply early stopping based on a separate validation set~\cite{Hagan2014}, so training stops automatically before the network starts fitting the measurement noise.
 
 \begin{figure}[H]
     \centering
@@ -371,7 +372,7 @@ Five runs were tested: one run with low noise ($\sigma = 0.002\,[\mathrm{m}]$, $
 
 With low noise ($\sigma = 0.002\,[\mathrm{m}]$), the PINN finds $k$ within $0.08\%$ and $c$ within $1.83\%$, with a displacement RMSE of $8.50 \cdot 10^{-4}\,[\mathrm{m}]$. As shown in Figure~\ref{fig:sm-inv-low}(b), $\hat{c}$ first overshoots during the first quarter when the learning rate is high, and then settles close to $0.25\,[\mathrm{Ns/m}]$ once the oscillation is fitted.
 
-With high noise ($\sigma = 0.020\,[\mathrm{m}]$), two clear effects show up. First, the spring constant $k$ stays much more accurate than the damping $c$ in every run. Second, raising $\lambda_{\mathrm{phys}}$ from $5$ to $10$ gives the best balance and improves both the parameter estimates and the displacement fit, reducing the $c$ error to $12.95\%$ and the $k$ error to $1.92\%$. However, raising $\lambda_{\mathrm{phys}}$ further to $25$ and $50$ causes strong overdamping, as listed in Table~\ref{tab:sm-inverse}. When $\lambda_{\mathrm{phys}}$ is much larger than $\lambda_{\mathrm{data}}$, the optimizer can make the ODE residual small more easily by letting the predicted curve die out quickly toward zero (Figure~\ref{fig:sm-inv-high}(b)) instead of following the noisy measurements.
+With high noise ($\sigma = 0.020\,[\mathrm{m}]$), two clear effects show up. First, the spring constant $k$ stays much more accurate than the damping $c$ in every run. Second, raising $\lambda_{\mathrm{phys}}$ from $5$ to $10$ gives the best balance and improves both the parameter estimates and the displacement fit, reducing the $c$ error to $12.95\%$ and the $k$ error to $1.92\%$. However, raising $\lambda_{\mathrm{phys}}$ further to $25$ and $50$ causes strong overdamping, as listed in Table~\ref{tab:sm-inverse}. When $\lambda_{\mathrm{phys}}$ is much larger than $\lambda_{\mathrm{data}}$, the imbalance between the loss terms~\cite{Wang2021} allows the optimizer to make the ODE residual small more easily by letting the predicted curve die out quickly toward zero (Figure~\ref{fig:sm-inv-high}(b)) instead of following the noisy measurements.
 
 \begin{figure}[htbp]
     \centering
@@ -505,7 +506,7 @@ As shown in Figure~\ref{fig:dc-stage3} and Table~\ref{tab:dc-stages-overview}, t
 \label{sec:dc-stage4}
 In Stage~4, a constant voltage $U_0 = 6\,[\mathrm{V}]$ is applied on $t \in [0, 10]\,[\mathrm{s}]$ together with an unknown load torque pulse ($M_L = 0.1\,[\mathrm{Nm}]$ on $2.5 \le t < 7.5\,[\mathrm{s}]$, and $0\,[\mathrm{Nm}]$ outside this interval). Only $i$ and $\omega$ are included in the data loss ($N_d = 200$, $N_c = 500$, with $\bm{y}_0 = [0, 0, 0]^T$ in the initial condition loss). The output layer is changed to four outputs (\texttt{1-16-16-16-4}) so the fourth output predicts $\hat{M}_L(t)$ without any load torque training labels.
 
-Because $M_L(t)$ is not measured, the loss function adds a penalty on the difference between neighboring collocation points ($\epsilon = 10^{-6}$, $\lambda_{\mathrm{load}} = 2 \cdot 10^{-4}$). This smoothed $L_{0.5}$ penalty reduces small oscillations in $\hat{M}_L$ while still allowing step changes:
+Because $M_L(t)$ is not measured, the loss function adds a penalty on the difference between neighboring collocation points ($\epsilon = 10^{-6}$, $\lambda_{\mathrm{load}} = 2 \cdot 10^{-4}$). Inspired by sparsity-promoting $L_{1/2}$ regularization~\cite{Xu2012}, this smoothed $L_{0.5}$ difference penalty reduces small oscillations in $\hat{M}_L$ while still allowing step changes:
 \begin{equation}
     \mathcal{L}_{\mathrm{load}} = \sum_{j=1}^{N_c-1} \left( \left(\Delta \hat{M}_{L,j}^2 + \epsilon^2\right)^{1/4} - \epsilon^{1/2} \right), \qquad \Delta \hat{M}_{L,j} = \hat{M}_L(t_{j+1}) - \hat{M}_L(t_j).
     \label{eq:load-change-loss}
@@ -532,8 +533,8 @@ Training ran for 10,000 Adam iterations. Table~\ref{tab:dc-stages-overview} summ
 
 Figure~\ref{fig:dc-stage4} shows the main limits of this time input approach. Although the network fits $i(t)$ accurately and finds when the load pulse occurs, it smooths out both $\omega(t)$ and $\hat{M}_L(t)$, giving a load RMSE of $0.0344\,[\mathrm{Nm}]$ and underestimating the true $0.1\,[\mathrm{Nm}]$ step level. Three main issues came up in this experiment and led to the redesigned observer in Section~\ref{sec:delayed-observer}:
 \begin{enumerate}
-    \item \textbf{Different scales in the loss terms:} In Equations~\eqref{eq:dc-res-i}--\eqref{eq:dc-res-w}, $r_i$ is in volts, on the order of a few $[\mathrm{V}]$, while $r_\omega$ is in newton meters, around $0.1\,[\mathrm{Nm}]$. Adding $r_i^2 + r_\omega^2 + r_\theta^2$ without scaling gives the electrical residual a much bigger weight than the mechanical residual. As a result, Adam fits $i(t)$ accurately but leaves a clear error in $\hat{M}_L(t)$.
-    \item \textbf{The network only learns one trajectory:} Even with better scaling and longer training, a network that takes time $t$ as input only memorizes one fixed curve~\cite{Antonelo2021}. For any new voltage or load profile, it has to be trained again, so it cannot be used as an online observer.
+    \item \textbf{Different scales in the loss terms:} In Equations~\eqref{eq:dc-res-i}--\eqref{eq:dc-res-w}, $r_i$ is in volts, on the order of a few $[\mathrm{V}]$, while $r_\omega$ is in newton meters, around $0.1\,[\mathrm{Nm}]$. Adding $r_i^2 + r_\omega^2 + r_\theta^2$ without scaling gives the electrical residual a much bigger weight than the mechanical residual, causing the gradient imbalance discussed in Section~\ref{sec:theory}~\cite{Wang2021}. As a result, Adam fits $i(t)$ accurately but leaves a clear error in $\hat{M}_L(t)$.
+    \item \textbf{The network only learns one trajectory:} Even with better scaling and longer training, a network that takes time $t$ as input only memorizes one fixed curve~\cite{Antonelo2024}. For any new voltage or load profile, it has to be trained again, so it cannot be used as an online observer.
     \item \textbf{Difficulty tuning the load change penalty:} In practice, extending the loss function with the ramp penalty in Equation~\eqref{eq:load-change-loss} did not work well. It is difficult to tune its weight $\lambda_{\mathrm{load}}$ so that the predicted load torque becomes clearly stepped instead of falling into one of two extremes: either flattening the output completely, or leaving gradual, sloped transitions like the ones visible in Figure~\ref{fig:dc-stage4}.
 \end{enumerate}
 
@@ -763,7 +764,7 @@ At the same time, Section~\ref{sec:delayed-observer} shows an honest practical l
 \section{Extension to Unknown Nonlinear Friction}
 \label{sec:nonlin-friction}
 
-In real electric motors, friction is rarely purely linear: Coulomb friction creates an offset at low speed, viscous friction grows linearly, and quadratic drag grows with the square of the speed~\cite{MathWorksFriction}. If an observer assumes linear friction $b_{\mathrm{lin}}\omega$, the difference $T_{\mathrm{fric}}(\omega) - b_{\mathrm{lin}}\omega$ shows up directly as an error in the estimated load torque $\hat{M}_L(t)$ whenever the speed changes.
+In real electric motors, friction is rarely purely linear: Coulomb friction creates an offset at low speed and viscous friction grows linearly~\cite{Armstrong1994,MathWorksFriction}, while quadratic aerodynamic drag grows with the square of the speed. If an observer assumes linear friction $b_{\mathrm{lin}}\omega$, the difference $T_{\mathrm{fric}}(\omega) - b_{\mathrm{lin}}\omega$ shows up directly as an error in the estimated load torque $\hat{M}_L(t)$ whenever the speed changes.
 
 \subsection{Nonlinear Friction Model and Unloaded Calibration}
 In the nonlinear friction tests (\texttt{rng(23)}), the linear $b\omega$ term in the \texttt{ode45} simulation is replaced by a smooth nonlinear friction curve that is unknown to all estimators:
@@ -771,7 +772,7 @@ In the nonlinear friction tests (\texttt{rng(23)}), the linear $b\omega$ term in
     T_{\mathrm{fric}}(\omega) = 0.08\tanh(10\omega) + 0.03\omega + 0.05\omega|\omega|,
     \label{eq:nonlin-fric}
 \end{equation}
-which combines smoothed Coulomb friction ($0.08\tanh(10\omega)$), linear viscous friction ($0.03\omega$), and quadratic drag ($0.05\omega|\omega|$).
+which combines smoothed Coulomb friction ($0.08\tanh(10\omega)$)~\cite{MathWorksFriction}, linear viscous friction ($0.03\omega$), and quadratic drag ($0.05\omega|\omega|$).
 
 A $12\,[\mathrm{s}]$ training profile ($1,201$ samples, $\Delta t = 0.01\,[\mathrm{s}]$) has two parts:
 \begin{itemize}
@@ -785,7 +786,7 @@ For the three linear reference methods (raw equation, IIR filter, and standard N
 giving $b_{\mathrm{lin}} = 0.1900\,[\mathrm{Nms/rad}]$ for nominal noise and $b_{\mathrm{lin}} = 0.1901\,[\mathrm{Nms/rad}]$ for the denoising setup.
 
 \subsection{Two Network Architecture (\texttt{netPINN} + \texttt{netFric})}
-To learn the unknown nonlinear friction curve together with load torque estimation, the \texttt{37-16-16-16-3} observer (\texttt{netPINN}) is paired with a second small network \texttt{netFric} (\texttt{1-8-8-1}, $\tanh$, 97 learnable parameters), as shown in Figure~\ref{fig:dual-fric-schema}.
+Following the idea of pairing a primary state-prediction network with an auxiliary subnetwork for unobserved nonlinear dynamics~\cite{LiuMeidani2023}, the \texttt{37-16-16-16-3} observer (\texttt{netPINN}) is paired with a second small network \texttt{netFric} (\texttt{1-8-8-1}, $\tanh$, 97 learnable parameters) to learn the unknown nonlinear friction curve together with load torque estimation, as shown in Figure~\ref{fig:dual-fric-schema}.
 
 \begin{figure}[htbp]
     \centering
@@ -892,10 +893,10 @@ All tests used simulated \texttt{ode45} data with Gaussian noise instead of real
 \subsection{Future Work}
 For future work, it would be interesting to explore the following directions:
 \begin{enumerate}
-    \item \textbf{Comparison with a Kalman filter:} As the most important first step, compare the Delayed Observer PINN load torque estimation against a Kalman filter.
+    \item \textbf{Comparison with a Kalman filter:} As the most important first step, compare the Delayed Observer PINN load torque estimation against a Kalman filter~\cite{Kalman1960} (or nonlinear variants such as an Unscented Kalman Filter, as in~\cite{LiuMeidani2023}).
     \item \textbf{Combining the learned friction curve with the IIR filter:} As a second priority, use the nonlinear friction curve learned by \texttt{netFric} together with the IIR filter instead of the linear term $b_{\mathrm{lin}}\omega$, to see how well this combined approach compares against the Dual PINN.
     \item \textbf{Testing on real motor data:} Test the delayed observer and friction network on real brushed DC motor measurements to see how well it handles PWM ripple, brush effects, and real sensor noise.
-    \item \textbf{Adaptive loss weighting:} Use adaptive loss weighting~\cite{Wang2020} instead of manually choosing $(\lambda_{\mathrm{phys}}, \lambda_{\mathrm{data}})$ so training is less sensitive to the noise level.
+    \item \textbf{Adaptive loss weighting:} Use adaptive loss weighting~\cite{Wang2021} instead of manually choosing $(\lambda_{\mathrm{phys}}, \lambda_{\mathrm{data}})$ so training is less sensitive to the noise level.
     \item \textbf{Tracking changing motor parameters:} Extend the observer to also estimate slow changes in parameters such as armature resistance $R$, for example due to heating, alongside the load torque.
     \item \textbf{Measuring execution speed:} Since the trained \texttt{37-16-16-16-3} network has only 1,203 parameters, exporting it to C/C++ and measuring how fast one forward pass runs would show whether it can run in an online control loop.
     \item \textbf{Further study of unknown nonlinear friction:} Because only limited time was available for the unknown nonlinear friction part, this method should be thought through and tested more thoroughly, including different friction curves, calibration phases, and network designs.
